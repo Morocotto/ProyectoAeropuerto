@@ -1,0 +1,3 @@
+INDEX VERSION 1.134+/home/jeremias/Documentos/DeberesS2/Lenguajes de programacion 1/proyecto/CodigoProyecto/.metadata/.plugins/org.eclipse.jdt.core
+13887608.index
+4222341516.index

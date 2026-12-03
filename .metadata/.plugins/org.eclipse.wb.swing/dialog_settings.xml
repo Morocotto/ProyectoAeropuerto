@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="org.eclipse.wb.internal.swing.model.property.editor.font.FontDialog">
+		<item key="x" value="432"/>
+		<item key="y" value="128"/>
+		<item key="width" value="502"/>
+		<item key="height" value="488"/>
+	</section>
+	<section name="org.eclipse.wb.internal.swing.model.property.editor.icon.ImagePropertyEditor$ImageDialog">
+		<item key="x" value="181"/>
+		<item key="y" value="95"/>
+		<item key="width" value="1003"/>
+		<item key="height" value="554"/>
+	</section>
+</section>

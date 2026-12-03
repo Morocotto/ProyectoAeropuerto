@@ -1,0 +1,96 @@
+package aeropuertoSucre;
+
+import java.awt.BorderLayout;
+import java.awt.EventQueue;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+import javax.swing.JDesktopPane;
+import java.awt.FlowLayout;
+import java.awt.Color;
+import javax.swing.JLabel;
+import javax.swing.UIManager;
+import java.awt.Font;
+import javax.swing.JToggleButton;
+import javax.swing.SwingConstants;
+
+public class InterfazMain extends JFrame {
+
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
+
+	/**
+	 * Launch the application.
+	 */
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					InterfazMain frame = new InterfazMain();
+					frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
+
+	/**
+	 * Create the frame.
+	 */
+	public InterfazMain() {
+		setBackground(Color.DARK_GRAY);
+		setForeground(Color.DARK_GRAY);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 585, 417);
+		contentPane = new JPanel();
+		contentPane.setBackground(Color.DARK_GRAY);
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		setContentPane(contentPane);
+		contentPane.setLayout(new BorderLayout(0, 0));
+		
+		JDesktopPane desktopPane = new JDesktopPane();
+		desktopPane.setBackground(Color.DARK_GRAY);
+		contentPane.add(desktopPane);
+		desktopPane.setLayout(null);
+		
+		JPanel panel = new JPanel();
+		panel.setBounds(-11, -7, 591, 39);
+		panel.setBackground(Color.LIGHT_GRAY);
+		desktopPane.add(panel);
+		panel.setLayout(null);
+		
+		JLabel lblAeropuertoSucre = new JLabel("Aeropuerto Sucre");
+		lblAeropuertoSucre.setFont(new Font("Dialog", Font.BOLD, 10));
+		lblAeropuertoSucre.setForeground(UIManager.getColor("CheckBoxMenuItem.acceleratorForeground"));
+		lblAeropuertoSucre.setBounds(12, 12, 101, 17);
+		panel.add(lblAeropuertoSucre);
+		
+		JToggleButton tglbtnNewToggleButton = new JToggleButton("Vuelos");
+		tglbtnNewToggleButton.setBackground(UIManager.getColor("MenuItem.selectionBackground"));
+		tglbtnNewToggleButton.setBounds(131, 3, 74, 36);
+		panel.add(tglbtnNewToggleButton);
+		
+		JToggleButton tglbtnTerminales = new JToggleButton("Terminales");
+		tglbtnTerminales.setBackground(UIManager.getColor("OptionPane.errorDialog.titlePane.foreground"));
+		tglbtnTerminales.setBounds(204, 3, 106, 36);
+		panel.add(tglbtnTerminales);
+		
+		JToggleButton tglbtnEquipaje = new JToggleButton("Equipaje");
+		tglbtnEquipaje.setBackground(UIManager.getColor("OptionPane.errorDialog.titlePane.foreground"));
+		tglbtnEquipaje.setBounds(311, 0, 87, 39);
+		panel.add(tglbtnEquipaje);
+		
+		JToggleButton tglbtnBoletos = new JToggleButton("Boletos");
+		tglbtnBoletos.setBackground(UIManager.getColor("OptionPane.errorDialog.titlePane.foreground"));
+		tglbtnBoletos.setBounds(398, 0, 93, 39);
+		panel.add(tglbtnBoletos);
+		
+		JToggleButton tglbtnAviones = new JToggleButton("Aviones");
+		tglbtnAviones.setBackground(UIManager.getColor("OptionPane.errorDialog.titlePane.foreground"));
+		tglbtnAviones.setBounds(487, 0, 87, 39);
+		panel.add(tglbtnAviones);
+
+	}
+}

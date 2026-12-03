@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="org.eclipse.wb.internal.core.model.property.order.ReorderDialog">
+		<item key="x" value="385"/>
+		<item key="y" value="200"/>
+		<item key="width" value="595"/>
+		<item key="height" value="344"/>
+	</section>
+	<section name="org.eclipse.wb.internal.core.model.property.editor.string.StringPropertyDialog">
+		<item key="x" value="385"/>
+		<item key="y" value="197"/>
+		<item key="width" value="595"/>
+		<item key="height" value="350"/>
+	</section>
+</section>

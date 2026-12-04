@@ -1,0 +1,145 @@
+package aeropuertoSucre;
+
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.EventQueue;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.Insets;
+import java.awt.Toolkit;
+import javax.swing.BorderFactory;
+import javax.swing.ButtonGroup;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JToggleButton;
+import javax.swing.border.EmptyBorder;
+
+public class InterfazMain extends JFrame {
+
+	private static final long serialVersionUID = 1L;
+	private static final Color BG_TOPBAR = new Color(28, 36, 51);
+	private static final Color BG_CONTENT = new Color(18, 23, 34);
+	private static final Color TAB_ACTIVE = new Color(56, 72, 96);
+
+	private static final String CARD_VUELOS = "VUELOS";
+	private static final String CARD_TERMINALES = "TERMINALES";
+	private static final String CARD_EQUIPAJE = "EQUIPAJE";
+	private static final String CARD_BOLETOS = "BOLETOS";
+	private static final String CARD_AVIONES = "AVIONES";
+
+	private JPanel contentPane;
+	private JPanel contenido;
+	private CardLayout cardLayout;
+
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					InterfazMain frame = new InterfazMain();
+					frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
+
+	private void mostrarTarjeta(String nombreTarjeta) {
+		cardLayout.show(contenido, nombreTarjeta);
+	}
+
+	public InterfazMain() {
+		setIconImage(Toolkit.getDefaultToolkit().getImage(
+				"/home/jeremias/Documentos/DeberesS2/Lenguajes de programacion 1/proyecto/CodigoProyecto/icono/Avion.png"));
+		setFont(new Font("Dialog", Font.PLAIN, 8));
+		setTitle("Aeropuerto Sucre");
+		setBackground(Color.DARK_GRAY);
+		setForeground(Color.DARK_GRAY);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 648, 417);
+
+		contentPane = new JPanel();
+		contentPane.setBackground(Color.DARK_GRAY);
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		setContentPane(contentPane);
+		contentPane.setLayout(new BorderLayout(0, 0));
+
+		// Contenedor principal con CardLayout
+		cardLayout = new CardLayout(0, 0);
+		contenido = new JPanel(cardLayout);
+		contenido.setBackground(BG_CONTENT);
+		contentPane.add(contenido, BorderLayout.CENTER);
+
+		// Registrar paneles como tarjetas (cambia PanelVuelos por tus otras clases si ya existen)
+		contenido.add(new PanelVuelos(), CARD_VUELOS);
+		contenido.add(crearPanelPlaceholder("Terminales"), CARD_TERMINALES);
+		contenido.add(crearPanelPlaceholder("Equipaje"), CARD_EQUIPAJE);
+		contenido.add(crearPanelPlaceholder("Boletos"), CARD_BOLETOS);
+		contenido.add(crearPanelPlaceholder("Aviones"), CARD_AVIONES);
+
+		// Barra superior de navegación
+		JPanel panel = new JPanel();
+		panel.setPreferredSize(new Dimension(0, 39));
+		panel.setBackground(BG_TOPBAR);
+		panel.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
+		contentPane.add(panel, BorderLayout.NORTH);
+
+		JLabel lblAeropuertoSucre = new JLabel("✈ AEROPUERTO SUCRE");
+		lblAeropuertoSucre.setFont(new Font("Dialog", Font.BOLD, 10));
+		lblAeropuertoSucre.setForeground(Color.WHITE);
+		lblAeropuertoSucre.setBorder(new EmptyBorder(0, 14, 0, 14));
+		panel.add(lblAeropuertoSucre);
+
+		ButtonGroup grupoTabs = new ButtonGroup();
+
+		JToggleButton tglbtnVuelos = crearBotonTab("Vuelos", 74, CARD_VUELOS, grupoTabs);
+		panel.add(tglbtnVuelos);
+
+		JToggleButton tglbtnTerminales = crearBotonTab("Terminales", 106, CARD_TERMINALES, grupoTabs);
+		panel.add(tglbtnTerminales);
+
+		JToggleButton tglbtnEquipaje = crearBotonTab("Equipaje", 87, CARD_EQUIPAJE, grupoTabs);
+		panel.add(tglbtnEquipaje);
+
+		JToggleButton tglbtnBoletos = crearBotonTab("Boletos", 93, CARD_BOLETOS, grupoTabs);
+		panel.add(tglbtnBoletos);
+
+		JToggleButton tglbtnAviones = crearBotonTab("Aviones", 87, CARD_AVIONES, grupoTabs);
+		panel.add(tglbtnAviones);
+
+		// Seleccionar la primera pestaña al iniciar
+		tglbtnVuelos.setSelected(true);
+		mostrarTarjeta(CARD_VUELOS);
+	}
+
+	private JToggleButton crearBotonTab(String texto, int ancho, String nombreTarjeta, ButtonGroup grupo) {
+		JToggleButton boton = new JToggleButton(texto);
+		boton.setFont(new Font("Dialog", Font.BOLD, 12));
+		boton.setForeground(Color.WHITE);
+		boton.setBackground(BG_TOPBAR);
+		boton.setPreferredSize(new Dimension(ancho, 39));
+		boton.setBorder(BorderFactory.createEmptyBorder());
+		boton.setBorderPainted(false);
+		boton.setFocusPainted(false);
+		boton.setContentAreaFilled(false);
+		boton.setOpaque(true);
+		boton.setMargin(new Insets(0, 0, 0, 0));
+		boton.addChangeListener(e -> boton.setBackground(boton.isSelected() ? TAB_ACTIVE : BG_TOPBAR));
+		boton.addActionListener(e -> mostrarTarjeta(nombreTarjeta));
+		grupo.add(boton);
+		return boton;
+	}
+
+	private JPanel crearPanelPlaceholder(String titulo) {
+		JPanel p = new JPanel(new BorderLayout());
+		p.setBackground(BG_CONTENT);
+		JLabel lbl = new JLabel("Módulo de " + titulo, JLabel.CENTER);
+		lbl.setForeground(Color.WHITE);
+		lbl.setFont(new Font("Dialog", Font.BOLD, 16));
+		p.add(lbl, BorderLayout.CENTER);
+		return p;
+	}
+}

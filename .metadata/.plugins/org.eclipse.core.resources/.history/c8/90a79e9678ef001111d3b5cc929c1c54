@@ -1,0 +1,27 @@
+package aeropuertoSucre;
+
+import javax.swing.JPanel;
+import java.awt.Color;
+import java.awt.BorderLayout;
+import javax.swing.JLabel;
+import java.awt.Font;
+import java.awt.SystemColor;
+
+public class PanelTerminales extends JPanel {
+
+	private static final long serialVersionUID = 1L;
+
+	/**
+	 * Create the panel.
+	 */
+	public PanelTerminales() {
+		setBackground(new Color(18, 23, 34));
+		setLayout(null);
+		
+		JLabel lblNaranjas = new JLabel("Naranjas");
+		lblNaranjas.setBounds(322, 221, 60, 17);
+		add(lblNaranjas);
+
+	}
+
+}

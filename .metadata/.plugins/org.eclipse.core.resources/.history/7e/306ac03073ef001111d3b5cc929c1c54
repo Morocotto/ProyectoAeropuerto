@@ -1,0 +1,26 @@
+package aeropuertoSucre;
+
+import javax.swing.JPanel;
+import java.awt.Color;
+import javax.swing.JLabel;
+import java.awt.Font;
+
+public class PanelVuelos extends JPanel {
+
+	private static final long serialVersionUID = 1L;
+
+	/**
+	 * Create the panel.
+	 */
+	public PanelVuelos() {
+		setBackground(Color.RED);
+		setLayout(null);
+		
+		JLabel lblDanielHomosexual = new JLabel("DANIEL HOMOSEXUAL");
+		lblDanielHomosexual.setFont(new Font("Dialog", Font.BOLD, 20));
+		lblDanielHomosexual.setForeground(Color.WHITE);
+		lblDanielHomosexual.setBounds(0, 0, 628, 339);
+		add(lblDanielHomosexual);
+
+	}
+}

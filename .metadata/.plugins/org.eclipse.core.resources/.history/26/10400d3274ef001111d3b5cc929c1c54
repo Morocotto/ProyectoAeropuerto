@@ -1,0 +1,29 @@
+package aeropuertoSucre;
+
+import javax.swing.JPanel;
+import java.awt.Color;
+import java.awt.BorderLayout;
+import javax.swing.JLabel;
+import java.awt.Font;
+import java.awt.SystemColor;
+
+public class PanelTerminales extends JPanel {
+
+	private static final long serialVersionUID = 1L;
+
+	/**
+	 * Create the panel.
+	 */
+	public PanelTerminales() {
+		setBackground(SystemColor.desktop);
+		setLayout(null);
+		
+		JLabel lblDavidGay = new JLabel("DAVID GAY");
+		lblDavidGay.setFont(new Font("Dialog", Font.BOLD, 24));
+		lblDavidGay.setBounds(143, 103, 187, 42);
+		lblDavidGay.setForeground(Color.WHITE);
+		add(lblDavidGay);
+
+	}
+
+}

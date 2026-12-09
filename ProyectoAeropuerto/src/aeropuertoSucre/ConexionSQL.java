@@ -6,11 +6,10 @@ import java.sql.SQLException;
 
 public class ConexionSQL {
 
-    private static final String URL =
-        "jdbc:sqlserver://localhost:1433;databaseName=AerolineaDB;"
-        + "encrypt=true;trustServerCertificate=true;";
+	private static final String URL = "jdbc:sqlserver://localhost:1433;" + "databaseName=AeropuertoSucre;"
+            + "encrypt=true;" + "trustServerCertificate=true;";
     private static final String USER = "sa";
-    private static final String PASSWORD = "1234";
+    private static final String PASSWORD = "ITQ2027";
 
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASSWORD);

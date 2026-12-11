@@ -39,25 +39,6 @@ public class InterfazMain extends JFrame {
 	private ImageIcon iconoBienvenidaOriginal;
 	private JLabel ImagenAeropuerto;
 
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					InterfazMain frame = new InterfazMain();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
-
-	/**
-	 * Create the frame.
-	 */
 	private static void MostrarPaneles(JPanel p) {
 		try {
 			if (desktopPaneRef != null) {

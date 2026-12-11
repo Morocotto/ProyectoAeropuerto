@@ -13,5 +13,5 @@
     </libraryInfo>
     <libraryInfo home="/home/jeremias/.p2/pool/plugins/org.eclipse.justj.openjdk.hotspot.jre.full.linux.x86_64_25.0.5.v20261030-0959/jre" version="25.0.5"/>
     <libraryInfo home="/usr/lib/jvm/jdk-24-oracle-x64" version="24"/>
-    <libraryInfo home="/usr/lib/jvm/java-21-openjdk-amd64" version="21.0.12.1"/>
+    <libraryInfo home="/usr/lib/jvm/java-21-openjdk-amd64" version="21.0.13.1"/>
 </libraryInfos>

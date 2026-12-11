@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ASCII"?>
 <application:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:advanced="http://www.eclipse.org/ui/2010/UIModel/application/ui/advanced" xmlns:application="http://www.eclipse.org/ui/2010/UIModel/application" xmlns:basic="http://www.eclipse.org/ui/2010/UIModel/application/ui/basic" xmlns:menu="http://www.eclipse.org/ui/2010/UIModel/application/ui/menu" xmi:id="_XH3_we3eEfGFrs-1scbPRA" elementId="org.eclipse.e4.legacy.ide.application" contributorURI="platform:/plugin/org.eclipse.platform" selectedElement="_XH3_wu3eEfGFrs-1scbPRA" bindingContexts="_XH3_y-3eEfGFrs-1scbPRA">
-  <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;workbench>&#xA;&lt;mruList>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelAviones.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelAviones.java&quot;>&#xA;&lt;persistable path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelAviones.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelBoletos.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelBoletos.java&quot;>&#xA;&lt;persistable path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelBoletos.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelTerminales.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelTerminales.java&quot;>&#xA;&lt;persistable path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelTerminales.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelEquipaje.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelEquipaje.java&quot;>&#xA;&lt;persistable path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelEquipaje.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelVuelos.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelVuelos.java&quot;>&#xA;&lt;persistable path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelVuelos.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;InterfazMain.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/InterfazMain.java&quot;>&#xA;&lt;persistable path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/InterfazMain.java&quot;/>&#xA;&lt;/file>&#xA;&lt;/mruList>&#xA;&lt;/workbench>"/>
+  <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;workbench>&#xA;&lt;mruList>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelLogin.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelLogin.java&quot;>&#xA;&lt;persistable path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelLogin.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;mainFalso.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/mainFalso.java&quot;>&#xA;&lt;persistable path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/mainFalso.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelAviones.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelAviones.java&quot;>&#xA;&lt;persistable path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelAviones.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelBoletos.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelBoletos.java&quot;>&#xA;&lt;persistable path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelBoletos.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelTerminales.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelTerminales.java&quot;>&#xA;&lt;persistable path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelTerminales.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelEquipaje.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelEquipaje.java&quot;>&#xA;&lt;persistable path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelEquipaje.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelVuelos.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelVuelos.java&quot;>&#xA;&lt;persistable path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelVuelos.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;InterfazMain.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/InterfazMain.java&quot;>&#xA;&lt;persistable path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/InterfazMain.java&quot;/>&#xA;&lt;/file>&#xA;&lt;/mruList>&#xA;&lt;/workbench>"/>
   <tags>activeSchemeId:org.eclipse.ui.defaultAcceleratorConfiguration</tags>
   <children xsi:type="basic:TrimmedWindow" xmi:id="_XH3_wu3eEfGFrs-1scbPRA" elementId="IDEWindow" contributorURI="platform:/plugin/org.eclipse.platform" selectedElement="_XhVooO3eEfGFrs-1scbPRA" label="%trimmedwindow.label.eclipseSDK" x="0" y="0" width="1024" height="768">
     <persistedState key="coolBarVisible" value="true"/>
@@ -156,6 +156,7 @@
               <children xsi:type="basic:PartStack" xmi:id="_XlNcF-3eEfGFrs-1scbPRA" elementId="bottom" toBeRendered="false" containerData="1000">
                 <tags>org.eclipse.e4.secondaryDataStack</tags>
                 <tags>Oomph</tags>
+                <tags>Java</tags>
                 <children xsi:type="advanced:Placeholder" xmi:id="_XlNcGO3eEfGFrs-1scbPRA" elementId="org.eclipse.ui.views.ProblemView" toBeRendered="false" ref="_XlGHQu3eEfGFrs-1scbPRA" closeable="true">
                   <tags>View</tags>
                   <tags>categoryTag:General</tags>
@@ -187,6 +188,10 @@
                 <children xsi:type="advanced:Placeholder" xmi:id="_XlNcH-3eEfGFrs-1scbPRA" elementId="org.eclipse.terminal.view.ui.TerminalsView" toBeRendered="false" ref="_XlMN4O3eEfGFrs-1scbPRA" closeable="true">
                   <tags>View</tags>
                   <tags>categoryTag:Terminal</tags>
+                </children>
+                <children xsi:type="advanced:Placeholder" xmi:id="_ConnwfT5EfGAq-KmVlwKwQ" elementId="org.eclipse.eclemma.ui.CoverageView" toBeRendered="false" ref="_ConnwPT5EfGAq-KmVlwKwQ" closeable="true">
+                  <tags>View</tags>
+                  <tags>categoryTag:Java</tags>
                 </children>
               </children>
             </children>
@@ -233,44 +238,50 @@
       <tags>categoryTag:Help</tags>
     </sharedElements>
     <sharedElements xsi:type="advanced:Area" xmi:id="_Xk-LcO3eEfGFrs-1scbPRA" elementId="org.eclipse.ui.editorss" selectedElement="_Xk-Lce3eEfGFrs-1scbPRA">
-      <children xsi:type="basic:PartStack" xmi:id="_Xk-Lce3eEfGFrs-1scbPRA" elementId="org.eclipse.e4.primaryDataStack" selectedElement="_hdmjwO6qEfGKfqdrkpiRTg">
+      <children xsi:type="basic:PartStack" xmi:id="_Xk-Lce3eEfGFrs-1scbPRA" elementId="org.eclipse.e4.primaryDataStack" selectedElement="_weztQPT5EfGAq-KmVlwKwQ">
         <tags>EditorStack</tags>
         <tags>org.eclipse.e4.primaryDataStack</tags>
         <tags>active</tags>
-        <children xsi:type="basic:Part" xmi:id="_hdmjwO6qEfGKfqdrkpiRTg" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="InterfazMain.java" iconURI="platform:/plugin/org.eclipse.wb.core.ui/icons/gui_editor.gif" closeable="true">
-          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;InterfazMain.java&quot; partName=&quot;InterfazMain.java&quot; title=&quot;InterfazMain.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/InterfazMain.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/InterfazMain.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;7456&quot; selectionTopPixel=&quot;2405&quot;/>&#xA;&lt;/editor>"/>
+        <children xsi:type="basic:Part" xmi:id="_weztQPT5EfGAq-KmVlwKwQ" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="PanelLogin.java" iconURI="platform:/plugin/org.eclipse.wb.core.ui/icons/gui_editor.gif" closeable="true">
+          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelLogin.java&quot; partName=&quot;PanelLogin.java&quot; title=&quot;PanelLogin.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelLogin.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelLogin.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;5992&quot; selectionTopPixel=&quot;1559&quot;/>&#xA;&lt;/editor>"/>
           <tags>Editor</tags>
           <tags>removeOnHide</tags>
           <tags>org.eclipse.wb.core.guiEditor</tags>
           <tags>active</tags>
           <tags>activeOnClose</tags>
         </children>
+        <children xsi:type="basic:Part" xmi:id="_fEBRYPT5EfGAq-KmVlwKwQ" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="InterfazMain.java" iconURI="platform:/plugin/org.eclipse.wb.core.ui/icons/gui_editor.gif" closeable="true">
+          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;InterfazMain.java&quot; partName=&quot;InterfazMain.java&quot; title=&quot;InterfazMain.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/InterfazMain.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/InterfazMain.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;1233&quot; selectionTopPixel=&quot;0&quot;/>&#xA;&lt;/editor>"/>
+          <tags>Editor</tags>
+          <tags>removeOnHide</tags>
+          <tags>org.eclipse.wb.core.guiEditor</tags>
+        </children>
         <children xsi:type="basic:Part" xmi:id="_7EnsEO9sEfGfAMmJQbd05g" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="PanelVuelos.java" iconURI="platform:/plugin/org.eclipse.wb.core.ui/icons/gui_editor.gif" closeable="true">
-          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelVuelos.java&quot; partName=&quot;PanelVuelos.java&quot; title=&quot;PanelVuelos.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelVuelos.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelVuelos.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;341&quot; selectionTopPixel=&quot;0&quot;/>&#xA;&lt;/editor>"/>
+          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelVuelos.java&quot; partName=&quot;PanelVuelos.java&quot; title=&quot;PanelVuelos.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelVuelos.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelVuelos.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;1183&quot; selectionTopPixel=&quot;0&quot;/>&#xA;&lt;/editor>"/>
           <tags>Editor</tags>
           <tags>removeOnHide</tags>
           <tags>org.eclipse.wb.core.guiEditor</tags>
         </children>
         <children xsi:type="basic:Part" xmi:id="_UpUKIO90EfGfAMmJQbd05g" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="PanelEquipaje.java" iconURI="platform:/plugin/org.eclipse.wb.core.ui/icons/gui_editor.gif" closeable="true">
-          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelEquipaje.java&quot; partName=&quot;PanelEquipaje.java&quot; title=&quot;PanelEquipaje.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelEquipaje.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelEquipaje.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;621&quot; selectionTopPixel=&quot;0&quot;/>&#xA;&lt;/editor>"/>
+          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelEquipaje.java&quot; partName=&quot;PanelEquipaje.java&quot; title=&quot;PanelEquipaje.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelEquipaje.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelEquipaje.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;621&quot; selectionTopPixel=&quot;286&quot;/>&#xA;&lt;/editor>"/>
           <tags>Editor</tags>
           <tags>removeOnHide</tags>
           <tags>org.eclipse.wb.core.guiEditor</tags>
         </children>
         <children xsi:type="basic:Part" xmi:id="__wtxUO94EfGfAMmJQbd05g" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="PanelTerminales.java" iconURI="platform:/plugin/org.eclipse.wb.core.ui/icons/gui_editor.gif" closeable="true">
-          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelTerminales.java&quot; partName=&quot;PanelTerminales.java&quot; title=&quot;PanelTerminales.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelTerminales.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelTerminales.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;653&quot; selectionTopPixel=&quot;0&quot;/>&#xA;&lt;/editor>"/>
+          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelTerminales.java&quot; partName=&quot;PanelTerminales.java&quot; title=&quot;PanelTerminales.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelTerminales.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelTerminales.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;2031&quot; selectionTopPixel=&quot;429&quot;/>&#xA;&lt;/editor>"/>
           <tags>Editor</tags>
           <tags>removeOnHide</tags>
           <tags>org.eclipse.wb.core.guiEditor</tags>
         </children>
         <children xsi:type="basic:Part" xmi:id="_Ox0ZAO95EfGfAMmJQbd05g" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="PanelBoletos.java" iconURI="platform:/plugin/org.eclipse.wb.core.ui/icons/gui_editor.gif" closeable="true">
-          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelBoletos.java&quot; partName=&quot;PanelBoletos.java&quot; title=&quot;PanelBoletos.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelBoletos.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelBoletos.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;619&quot; selectionTopPixel=&quot;0&quot;/>&#xA;&lt;/editor>"/>
+          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelBoletos.java&quot; partName=&quot;PanelBoletos.java&quot; title=&quot;PanelBoletos.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelBoletos.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelBoletos.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;909&quot; selectionTopPixel=&quot;286&quot;/>&#xA;&lt;/editor>"/>
           <tags>Editor</tags>
           <tags>removeOnHide</tags>
           <tags>org.eclipse.wb.core.guiEditor</tags>
         </children>
         <children xsi:type="basic:Part" xmi:id="_RxEYYO95EfGfAMmJQbd05g" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="PanelAviones.java" iconURI="platform:/plugin/org.eclipse.wb.core.ui/icons/gui_editor.gif" closeable="true">
-          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelAviones.java&quot; partName=&quot;PanelAviones.java&quot; title=&quot;PanelAviones.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelAviones.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelAviones.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;619&quot; selectionTopPixel=&quot;0&quot;/>&#xA;&lt;/editor>"/>
+          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.wb.core.guiEditor&quot; name=&quot;PanelAviones.java&quot; partName=&quot;PanelAviones.java&quot; title=&quot;PanelAviones.java&quot; tooltip=&quot;ProyectoAeropuerto/src/aeropuertoSucre/PanelAviones.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProyectoAeropuerto/src/aeropuertoSucre/PanelAviones.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;874&quot; selectionTopPixel=&quot;286&quot;/>&#xA;&lt;/editor>"/>
           <tags>Editor</tags>
           <tags>removeOnHide</tags>
           <tags>org.eclipse.wb.core.guiEditor</tags>
@@ -439,6 +450,18 @@
       <tags>View</tags>
       <tags>categoryTag:Ant</tags>
     </sharedElements>
+    <sharedElements xsi:type="basic:Part" xmi:id="_ConnwPT5EfGAq-KmVlwKwQ" elementId="org.eclipse.eclemma.ui.CoverageView" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView" label="Coverage" iconURI="platform:/plugin/org.eclipse.eclemma.ui/icons/full/eview16/coverage.png" tooltip="" closeable="true">
+      <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.eclemma.ui"/>
+      <persistedState key="originalCompatibilityViewClass" value="org.eclipse.eclemma.internal.ui.coverageview.CoverageView"/>
+      <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;view column0=&quot;300&quot; column1=&quot;80&quot; column2=&quot;120&quot; column3=&quot;120&quot; column4=&quot;120&quot; counters=&quot;INSTRUCTION&quot; hideunusedelements=&quot;false&quot; linked=&quot;false&quot; reversesort=&quot;true&quot; roottype=&quot;GROUP&quot; sortcolumn=&quot;3&quot;/>"/>
+      <tags>View</tags>
+      <tags>categoryTag:Java</tags>
+      <menus xmi:id="_CowxsPT5EfGAq-KmVlwKwQ" elementId="org.eclipse.eclemma.ui.CoverageView">
+        <tags>ViewMenu</tags>
+        <tags>menuContribution:menu</tags>
+      </menus>
+      <toolbar xmi:id="_CowxsfT5EfGAq-KmVlwKwQ" elementId="org.eclipse.eclemma.ui.CoverageView" visible="false"/>
+    </sharedElements>
     <trimBars xmi:id="_XH3_w-3eEfGFrs-1scbPRA" elementId="org.eclipse.ui.main.toolbar" contributorURI="platform:/plugin/org.eclipse.platform">
       <children xsi:type="menu:ToolBar" xmi:id="_XiffMO3eEfGFrs-1scbPRA" elementId="group.file" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -446,7 +469,7 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_XigGQO3eEfGFrs-1scbPRA" elementId="org.eclipse.ui.workbench.file">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_M3kbMO9rEfGfAMmJQbd05g" elementId="print" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/print_edit.svg" tooltip="Print" command="_XIZkUe3eEfGFrs-1scbPRA"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_UUvS8PTzEfGAq-KmVlwKwQ" elementId="print" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/print_edit.svg" tooltip="Print" command="_XIZkUe3eEfGFrs-1scbPRA"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_XigtUO3eEfGFrs-1scbPRA" elementId="group.edit" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -454,8 +477,8 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_XigtUu3eEfGFrs-1scbPRA" elementId="org.eclipse.ui.workbench.edit">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_M3lCQu9rEfGfAMmJQbd05g" elementId="undo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/undo_edit.svg" tooltip="Undo" enabled="false" command="_XIWhI-3eEfGFrs-1scbPRA"/>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_M3lpUO9rEfGfAMmJQbd05g" elementId="redo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/redo_edit.svg" tooltip="Redo" enabled="false" command="_XIXvHu3eEfGFrs-1scbPRA"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_UUv6AvTzEfGAq-KmVlwKwQ" elementId="undo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/undo_edit.svg" tooltip="Undo" command="_XIWhI-3eEfGFrs-1scbPRA"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_UUwhEPTzEfGAq-KmVlwKwQ" elementId="redo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/redo_edit.svg" tooltip="Redo" enabled="false" command="_XIXvHu3eEfGFrs-1scbPRA"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_XigtU-3eEfGFrs-1scbPRA" elementId="additions" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -476,7 +499,7 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_XigtV-3eEfGFrs-1scbPRA" elementId="org.eclipse.ui.workbench.navigate">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_M3mQYe9rEfGfAMmJQbd05g" elementId="org.eclipse.ui.window.pinEditor" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/pin_editor.svg" tooltip="Pin Editor" type="Check" command="_XIY9We3eEfGFrs-1scbPRA"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_UUxvMPTzEfGAq-KmVlwKwQ" elementId="org.eclipse.ui.window.pinEditor" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/pin_editor.svg" tooltip="Pin Editor" type="Check" command="_XIY9We3eEfGFrs-1scbPRA"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_XigtWO3eEfGFrs-1scbPRA" elementId="group.editor" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -532,7 +555,6 @@
       <children xsi:type="menu:ToolControl" xmi:id="_bYcdEO3eEfGFrs-1scbPRA" elementId="bottom(IDEWindow).(org.eclipse.jdt.ui.JavaPerspective)" toBeRendered="false" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.minmax.TrimStack">
         <tags>TrimStack</tags>
         <tags>Draggable</tags>
-        <tags>MinimizedAndShowing</tags>
       </children>
     </trimBars>
   </children>

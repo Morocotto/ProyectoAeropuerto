@@ -3,4 +3,8 @@
     <fullyQualifiedTypeName name="aeropuertoSucre.PanelVuelos"/>
     <fullyQualifiedTypeName name="javax.swing.JOptionPane"/>
     <fullyQualifiedTypeName name="aeropuertoSucre.PanelTerminales"/>
+    <fullyQualifiedTypeName name="aeropuertoSucre.InterfazMain"/>
+    <fullyQualifiedTypeName name="javax.swing.text.AbstractDocument.Content"/>
+    <fullyQualifiedTypeName name="aeropuertoSucre.PanelLogin"/>
+    <fullyQualifiedTypeName name="sun.java2d.Disposer"/>
 </qualifiedTypeNameHistroy>

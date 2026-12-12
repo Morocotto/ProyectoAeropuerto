@@ -3,7 +3,6 @@ package aeropuertoSucre;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.EventQueue;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -97,13 +96,14 @@ public class InterfazMain extends JFrame {
 
 	public InterfazMain() {
 		setIconImage(Toolkit.getDefaultToolkit().getImage(
-				"/home/jeremias/Documentos/DeberesS2/Lenguajes de programacion 1/proyecto/CodigoProyecto/icono/Avion.png"));
+				"C:\\Users\\Shinobu\\git\\ProyectoAeropuerto\\ProyectoAeropuerto\\Imagenes\\Avion.png"));
 		setFont(new Font("Dialog", Font.PLAIN, 8));
 		setTitle("Aeropuerto Sucre");
 		setBackground(Color.DARK_GRAY);
 		setForeground(Color.DARK_GRAY);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 648, 417);
+		setExtendedState(JFrame.MAXIMIZED_BOTH);
 
 		contentPane = new JPanel();
 		contentPane.setBackground(Color.DARK_GRAY);

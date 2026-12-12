@@ -1,25 +1,27 @@
 package aeropuertoSucre;
-import javax.swing.SwingUtilities;
-import java.awt.Window;
+
 import java.awt.Color;
+import java.awt.Cursor;
 import java.awt.Dimension;
-import java.awt.EventQueue;
-import java.awt.GridBagLayout;
-import java.awt.GridBagConstraints;
-import java.awt.Insets;
 import java.awt.Font;
-import javax.swing.JPanel;
-import javax.swing.JPasswordField;
-import javax.swing.JTextField;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+import java.awt.Window;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.Arrays;
 import javax.swing.BorderFactory;
-import javax.swing.SwingConstants;
-import javax.swing.UIManager;
-import javax.swing.text.AbstractDocument.Content;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
 
 public class PanelLogin extends JPanel {
 
@@ -33,16 +35,18 @@ public class PanelLogin extends JPanel {
     private JLabel lblContrasea;
 
     public static void main(String[] args) {
-        EventQueue.invokeLater(new Runnable() {
+        SwingUtilities.invokeLater(new Runnable() {
             public void run() {
                 try {
                     JFrame ventana = new JFrame("Inicio de Sesión - Aeropuerto Sucre");
                     ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
                     ventana.setSize(1180, 600);
+                    ventana.setExtendedState(JFrame.MAXIMIZED_BOTH);
                     ventana.setLocationRelativeTo(null);
 
                     PanelLogin panelLogin = new PanelLogin();
                     ventana.setContentPane(panelLogin);
+                    ventana.getRootPane().setDefaultButton(panelLogin.btnIniciarSecion);
 
                     ventana.setVisible(true);
                 } catch (Exception e) {
@@ -137,22 +141,12 @@ public class PanelLogin extends JPanel {
         gbcContrasenia.insets = new Insets(8, 0, 18, 0);
         panelogueo.add(txtContrasenia, gbcContrasenia);
 
-        btnIniciarSecion = new JButton("Iniciar Secion");
-        btnIniciarSecion.addActionListener(new ActionListener( ) {
-        	public void actionPerformed(ActionEvent e) {
-        		
-        		InterfazMain main = new InterfazMain();
-        		
-        		main.setVisible(true);
-        		
-        		int disposeOnClose = JFrame.DISPOSE_ON_CLOSE;
-        		
-        		Window ventanaPadre = SwingUtilities.getWindowAncestor(PanelLogin.this);
-                if (ventanaPadre != null) {
-                    ventanaPadre.dispose();
-                }
-        		
-        	}
+        btnIniciarSecion = new JButton("Iniciar Sesion");
+        btnIniciarSecion.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        btnIniciarSecion.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                validarIngreso();
+            }
         });
         btnIniciarSecion.setForeground(UIManager.getColor("CheckBoxMenuItem.acceleratorForeground"));
         btnIniciarSecion.setBackground(Color.WHITE);
@@ -161,5 +155,65 @@ public class PanelLogin extends JPanel {
         gbc_btnIniciarSecion.gridx = 0;
         gbc_btnIniciarSecion.gridy = 4;
         panelogueo.add(btnIniciarSecion, gbc_btnIniciarSecion);
+    }
+
+    private void validarIngreso() {
+        String usuario = txtNombreUsuario.getText().trim();
+        char[] passwordChars = txtContrasenia.getPassword();
+        String contrasenia = new String(passwordChars);
+        Arrays.fill(passwordChars, '\0');
+
+        if (usuario.isEmpty() && contrasenia.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Por favor, ingresa tu usuario y contraseña.",
+                    "Campos vacíos",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            txtNombreUsuario.requestFocusInWindow();
+            return;
+        } else if (usuario.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Por favor, ingresa tu usuario.",
+                    "Usuario requerido",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            txtNombreUsuario.requestFocusInWindow();
+            return;
+        } else if (contrasenia.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Por favor, ingresa tu contraseña.",
+                    "Contraseña requerida",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            txtContrasenia.requestFocusInWindow();
+            return;
+        }
+
+        btnIniciarSecion.setEnabled(false);
+        try {
+            if (ConexionSQL.validarUsuario(usuario, contrasenia)) {
+                InterfazMain main = new InterfazMain();
+                main.setVisible(true);
+
+                Window ventanaPadre = SwingUtilities.getWindowAncestor(this);
+                if (ventanaPadre != null) {
+                    ventanaPadre.dispose();
+                }
+            } else {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Datos Invalidos.",
+                        "Ingrese datos validos",
+                        JOptionPane.WARNING_MESSAGE
+                );
+                txtContrasenia.setText("");
+                txtContrasenia.requestFocusInWindow();
+            }
+        } finally {
+            btnIniciarSecion.setEnabled(true);
+        }
     }
 }

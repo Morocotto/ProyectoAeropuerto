@@ -29,10 +29,10 @@ public class PanelLogin extends JPanel {
 
     private JTextField txtNombreUsuario;
     private JPasswordField txtContrasenia;
-    private JButton btnIniciarSecion;
+    private JButton btnIniciarSesion;
     private JLabel lblBienvenidoAlInicio;
-    private JLabel lblNewLabel;
-    private JLabel lblContrasea;
+    private JLabel lblUsuario;
+    private JLabel lblContrasenia;
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(new Runnable() {
@@ -46,7 +46,7 @@ public class PanelLogin extends JPanel {
 
                     PanelLogin panelLogin = new PanelLogin();
                     ventana.setContentPane(panelLogin);
-                    ventana.getRootPane().setDefaultButton(panelLogin.btnIniciarSecion);
+                    ventana.getRootPane().setDefaultButton(panelLogin.btnIniciarSesion);
 
                     ventana.setVisible(true);
                 } catch (Exception e) {
@@ -89,14 +89,14 @@ public class PanelLogin extends JPanel {
         gbcPanel.insets = new Insets(0, 0, 0, 0);
         add(panelogueo, gbcPanel);
 
-        lblNewLabel = new JLabel("Usuario");
-        lblNewLabel.setFont(new Font("Dialog", Font.BOLD, 15));
-        lblNewLabel.setForeground(Color.WHITE);
-        GridBagConstraints gbc_lblNewLabel = new GridBagConstraints();
-        gbc_lblNewLabel.insets = new Insets(0, 0, 5, 0);
-        gbc_lblNewLabel.gridx = 0;
-        gbc_lblNewLabel.gridy = 0;
-        panelogueo.add(lblNewLabel, gbc_lblNewLabel);
+        lblUsuario = new JLabel("Usuario");
+        lblUsuario.setFont(new Font("Dialog", Font.BOLD, 15));
+        lblUsuario.setForeground(Color.WHITE);
+        GridBagConstraints gbc_lblUsuario = new GridBagConstraints();
+        gbc_lblUsuario.insets = new Insets(0, 0, 5, 0);
+        gbc_lblUsuario.gridx = 0;
+        gbc_lblUsuario.gridy = 0;
+        panelogueo.add(lblUsuario, gbc_lblUsuario);
 
         txtNombreUsuario = new JTextField();
         txtNombreUsuario.setHorizontalAlignment(SwingConstants.CENTER);
@@ -115,14 +115,14 @@ public class PanelLogin extends JPanel {
         gbcUsuario.insets = new Insets(8, 0, 15, 0);
         panelogueo.add(txtNombreUsuario, gbcUsuario);
 
-        lblContrasea = new JLabel("Contraseña");
-        lblContrasea.setForeground(Color.WHITE);
-        lblContrasea.setFont(new Font("Dialog", Font.BOLD, 14));
-        GridBagConstraints gbc_lblContrasea = new GridBagConstraints();
-        gbc_lblContrasea.insets = new Insets(0, 0, 5, 0);
-        gbc_lblContrasea.gridx = 0;
-        gbc_lblContrasea.gridy = 2;
-        panelogueo.add(lblContrasea, gbc_lblContrasea);
+        lblContrasenia = new JLabel("Contraseña");
+        lblContrasenia.setForeground(Color.WHITE);
+        lblContrasenia.setFont(new Font("Dialog", Font.BOLD, 14));
+        GridBagConstraints gbc_lblContrasenia = new GridBagConstraints();
+        gbc_lblContrasenia.insets = new Insets(0, 0, 5, 0);
+        gbc_lblContrasenia.gridx = 0;
+        gbc_lblContrasenia.gridy = 2;
+        panelogueo.add(lblContrasenia, gbc_lblContrasenia);
 
         txtContrasenia = new JPasswordField();
         txtContrasenia.setHorizontalAlignment(SwingConstants.CENTER);
@@ -141,20 +141,20 @@ public class PanelLogin extends JPanel {
         gbcContrasenia.insets = new Insets(8, 0, 18, 0);
         panelogueo.add(txtContrasenia, gbcContrasenia);
 
-        btnIniciarSecion = new JButton("Iniciar Sesion");
-        btnIniciarSecion.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        btnIniciarSecion.addActionListener(new ActionListener() {
+        btnIniciarSesion = new JButton("Iniciar Sesion");
+        btnIniciarSesion.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        btnIniciarSesion.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 validarIngreso();
             }
         });
-        btnIniciarSecion.setForeground(UIManager.getColor("CheckBoxMenuItem.acceleratorForeground"));
-        btnIniciarSecion.setBackground(Color.WHITE);
-        btnIniciarSecion.setPreferredSize(new Dimension(160, 38));
-        GridBagConstraints gbc_btnIniciarSecion = new GridBagConstraints();
-        gbc_btnIniciarSecion.gridx = 0;
-        gbc_btnIniciarSecion.gridy = 4;
-        panelogueo.add(btnIniciarSecion, gbc_btnIniciarSecion);
+        btnIniciarSesion.setForeground(UIManager.getColor("CheckBoxMenuItem.acceleratorForeground"));
+        btnIniciarSesion.setBackground(Color.WHITE);
+        btnIniciarSesion.setPreferredSize(new Dimension(160, 38));
+        GridBagConstraints gbc_btnIniciarSesion = new GridBagConstraints();
+        gbc_btnIniciarSesion.gridx = 0;
+        gbc_btnIniciarSesion.gridy = 4;
+        panelogueo.add(btnIniciarSesion, gbc_btnIniciarSesion);
     }
 
     private void validarIngreso() {
@@ -192,7 +192,7 @@ public class PanelLogin extends JPanel {
             return;
         }
 
-        btnIniciarSecion.setEnabled(false);
+        btnIniciarSesion.setEnabled(false);
         try {
             if (ConexionSQL.validarUsuario(usuario, contrasenia)) {
                 InterfazMain main = new InterfazMain();
@@ -213,7 +213,7 @@ public class PanelLogin extends JPanel {
                 txtContrasenia.requestFocusInWindow();
             }
         } finally {
-            btnIniciarSecion.setEnabled(true);
+            btnIniciarSesion.setEnabled(true);
         }
     }
 }

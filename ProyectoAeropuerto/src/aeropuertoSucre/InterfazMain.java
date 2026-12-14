@@ -71,7 +71,6 @@ public class InterfazMain extends JFrame {
 			return;
 		}
 
-		// Tamaño más grande y proporcional, dejando espacio para título, subtítulo y márgenes
 		int maxAncho = Math.min(520, anchoContenedor - 80);
 		int maxAlto = Math.min(360, (int) (altoContenedor * 0.72));
 		if (maxAncho <= 0 || maxAlto <= 0) {

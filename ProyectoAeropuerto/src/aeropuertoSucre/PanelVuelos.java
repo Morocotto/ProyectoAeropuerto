@@ -9,10 +9,12 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Insets;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -26,14 +28,12 @@ public class PanelVuelos extends JPanel {
 
 	private JTextField txtNumeroVuelo;
 	private JTextField txtCodigoIata;
-	private JComboBox<String> cmbAerolinea;
-	private JComboBox<String> cmbAvion;
-	private JTextField txtFechaIda;
+	private JTextField txtAerolinea;
+	private JTextField txtAvion;
 	private JTextField txtFechaLlegada;
-	private JTextField txtHoraSalida;
+	private JTextField txtFechaSalida;
 	private JTextField txtTripulacion;
-	private JTextField txtPrecio;
-	private JComboBox<String> cmbEstado;
+	private JTextField txtEstado;
 	private JTable tablaVuelos;
 
 	public PanelVuelos() {
@@ -51,7 +51,6 @@ public class PanelVuelos extends JPanel {
 		setPreferredSize(new Dimension(1180, 600));
 		setLayout(new GridBagLayout());
 
-		// Título superior
 		JLabel lblTitulo = new JLabel("GESTIÓN DE VUELOS");
 		lblTitulo.setForeground(textoPrincipal);
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 18));
@@ -66,7 +65,6 @@ public class PanelVuelos extends JPanel {
 		gbcTitulo.insets = new Insets(14, 20, 10, 20);
 		add(lblTitulo, gbcTitulo);
 
-		// Panel izquierdo: Datos del Vuelo (2 columnas de campos para que no se apriete)
 		JPanel panelFormulario = new JPanel(new GridBagLayout());
 		panelFormulario.setBackground(fondoTarjeta);
 		panelFormulario.setMinimumSize(new Dimension(430, 0));
@@ -89,50 +87,93 @@ public class PanelVuelos extends JPanel {
 		txtCodigoIata = new JTextField();
 		estilizarCampoTexto(txtCodigoIata, fondoCampo, textoPrincipal, colorBorde);
 
-		cmbAerolinea = new JComboBox<>(new String[] { "Seleccionar aerolínea" });
-		estilizarCombo(cmbAerolinea, fondoCampo, textoPrincipal, colorBorde);
+		txtAerolinea = new JTextField();
+		estilizarCampoTexto(txtAerolinea, fondoCampo, textoPrincipal, colorBorde);
 
-		cmbAvion = new JComboBox<>(new String[] { "Seleccionar avión" });
-		estilizarCombo(cmbAvion, fondoCampo, textoPrincipal, colorBorde);
-
-		txtFechaIda = new JTextField();
-		estilizarCampoTexto(txtFechaIda, fondoCampo, textoPrincipal, colorBorde);
+		txtAvion = new JTextField();
+		estilizarCampoTexto(txtAvion, fondoCampo, textoPrincipal, colorBorde);
 
 		txtFechaLlegada = new JTextField();
 		estilizarCampoTexto(txtFechaLlegada, fondoCampo, textoPrincipal, colorBorde);
 
-		txtHoraSalida = new JTextField();
-		estilizarCampoTexto(txtHoraSalida, fondoCampo, textoPrincipal, colorBorde);
+		txtFechaSalida = new JTextField();
+		estilizarCampoTexto(txtFechaSalida, fondoCampo, textoPrincipal, colorBorde);
 
 		txtTripulacion = new JTextField();
 		estilizarCampoTexto(txtTripulacion, fondoCampo, textoPrincipal, colorBorde);
 
-		txtPrecio = new JTextField();
-		estilizarCampoTexto(txtPrecio, fondoCampo, textoPrincipal, colorBorde);
-
-		cmbEstado = new JComboBox<>(new String[] { "Programado", "En Vuelo", "Retrasado", "Cancelado" });
-		estilizarCombo(cmbEstado, fondoCampo, textoPrincipal, colorBorde);
+		txtEstado = new JTextField();
+		estilizarCampoTexto(txtEstado, fondoCampo, textoPrincipal, colorBorde);
 
 		agregarCeldaCampo(panelFormulario, 0, 0, "Número Vuelo:", txtNumeroVuelo, textoSecundario, 0.0);
 		agregarCeldaCampo(panelFormulario, 0, 1, "Código IATA:", txtCodigoIata, textoSecundario, 0.0);
 
-		agregarCeldaCampo(panelFormulario, 1, 0, "Aerolínea:", cmbAerolinea, textoSecundario, 0.0);
-		agregarCeldaCampo(panelFormulario, 1, 1, "Avión:", cmbAvion, textoSecundario, 0.0);
+		agregarCeldaCampo(panelFormulario, 1, 0, "Aerolínea:", txtAerolinea, textoSecundario, 0.0);
+		agregarCeldaCampo(panelFormulario, 1, 1, "Avión:", txtAvion, textoSecundario, 0.0);
 
-		agregarCeldaCampo(panelFormulario, 2, 0, "Fecha Ida:", txtFechaIda, textoSecundario, 0.0);
-		agregarCeldaCampo(panelFormulario, 2, 1, "Fecha Llegada:", txtFechaLlegada, textoSecundario, 0.0);
+		agregarCeldaCampo(panelFormulario, 2, 0, "Fecha Llegada:", txtFechaLlegada, textoSecundario, 0.0);
+		agregarCeldaCampo(panelFormulario, 2, 1, "Fecha Salida:", txtFechaSalida, textoSecundario, 0.0);
 
-		agregarCeldaCampo(panelFormulario, 3, 0, "Hora Salida:", txtHoraSalida, textoSecundario, 0.0);
-		agregarCeldaCampo(panelFormulario, 3, 1, "Tripulación:", txtTripulacion, textoSecundario, 0.0);
+		agregarCeldaCampo(panelFormulario, 3, 0, "Tripulación:", txtTripulacion, textoSecundario, 1.0);
+		agregarCeldaCampo(panelFormulario, 3, 1, "Estado:", txtEstado, textoSecundario, 1.0);
 
-		agregarCeldaCampo(panelFormulario, 4, 0, "Precio:", txtPrecio, textoSecundario, 1.0);
-		agregarCeldaCampo(panelFormulario, 4, 1, "Estado:", cmbEstado, textoSecundario, 1.0);
-
-		// Botones Guardar y Limpiar abajo
 		JPanel panelBotonesForm = new JPanel(new GridLayout(1, 2, 12, 0));
 		panelBotonesForm.setBackground(fondoTarjeta);
 
 		JButton btnGuardar = new JButton("Guardar");
+		btnGuardar.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				String numero_vuelo = txtNumeroVuelo.getText().trim();
+				String codigo_IATA = txtCodigoIata.getText().trim();
+				String nombre_aerolinea = txtAerolinea.getText().trim();
+				String matricula_avion = txtAvion.getText().trim();
+				String fecha_llegada_vuelo = txtFechaLlegada.getText().trim();
+				String fecha_salida_vuelo = txtFechaSalida.getText().trim();
+				String estado_vuelo = txtEstado.getText().trim();
+				String texto = txtTripulacion.getText().trim();
+
+				if (numero_vuelo.isEmpty() || codigo_IATA.isEmpty() || nombre_aerolinea.isEmpty()
+						|| matricula_avion.isEmpty() || fecha_llegada_vuelo.isEmpty()
+						|| fecha_salida_vuelo.isEmpty() || estado_vuelo.isEmpty() || texto.isEmpty()) {
+					JOptionPane.showMessageDialog(
+							PanelVuelos.this,
+							"Por favor completa todos los campos.",
+							"Campos incompletos",
+							JOptionPane.WARNING_MESSAGE
+					);
+					return;
+				}
+
+				if (!estado_vuelo.equalsIgnoreCase("a tiempo")
+						&& !estado_vuelo.equalsIgnoreCase("cancelado")
+						&& !estado_vuelo.equalsIgnoreCase("atrasado")) {
+					JOptionPane.showMessageDialog(
+							PanelVuelos.this,
+							"Los únicos estados válidos son: 'a tiempo', 'cancelado' o 'atrasado'",
+							"Estado Inválido",
+							JOptionPane.WARNING_MESSAGE
+					);
+					txtEstado.requestFocusInWindow();
+					return;
+				}
+
+				int numero;
+				try {
+					numero = Integer.parseInt(texto);
+				} catch (NumberFormatException ex) {
+					JOptionPane.showMessageDialog(
+							PanelVuelos.this,
+							"El campo de tripulación debe ser un número entero válido.",
+							"Dato inválido",
+							JOptionPane.WARNING_MESSAGE
+					);
+					txtTripulacion.requestFocusInWindow();
+					return;
+				}
+
+			}
+		});
 		estilizarBoton(btnGuardar, acentoAzul, textoPrincipal);
 
 		JButton btnLimpiar = new JButton("Limpiar");
@@ -143,7 +184,7 @@ public class PanelVuelos extends JPanel {
 
 		GridBagConstraints gbcBotonesForm = new GridBagConstraints();
 		gbcBotonesForm.gridx = 0;
-		gbcBotonesForm.gridy = 5;
+		gbcBotonesForm.gridy = 4;
 		gbcBotonesForm.gridwidth = 2;
 		gbcBotonesForm.weightx = 1.0;
 		gbcBotonesForm.weighty = 0.0;
@@ -160,7 +201,6 @@ public class PanelVuelos extends JPanel {
 		gbcLeft.insets = new Insets(4, 20, 20, 10);
 		add(panelFormulario, gbcLeft);
 
-		// Panel derecho: Listado de Vuelos
 		JPanel panelTabla = new JPanel(new GridBagLayout());
 		panelTabla.setBackground(fondoTarjeta);
 		panelTabla.setMinimumSize(new Dimension(540, 0));
@@ -179,7 +219,7 @@ public class PanelVuelos extends JPanel {
 
 		String[] columnas = {
 				"ID", "Número", "Código IATA", "Aerolínea", "Avión",
-				"Fecha Ida", "Fecha Llegada", "Hora", "Tripulación", "Precio", "Estado"
+				"Fecha Llegada", "Fecha Salida", "Tripulación", "Estado"
 		};
 		DefaultTableModel modeloTabla = new DefaultTableModel(new Object[][] {}, columnas);
 		tablaVuelos = new JTable(modeloTabla);
@@ -194,7 +234,7 @@ public class PanelVuelos extends JPanel {
 		tablaVuelos.getTableHeader().setForeground(textoPrincipal);
 		tablaVuelos.getTableHeader().setFont(new Font("SansSerif", Font.BOLD, 12));
 
-		int[] anchos = { 45, 80, 90, 110, 110, 95, 105, 70, 115, 75, 95 };
+		int[] anchos = { 45, 80, 90, 110, 110, 105, 105, 115, 95 };
 		for (int i = 0; i < anchos.length && i < tablaVuelos.getColumnModel().getColumnCount(); i++) {
 			tablaVuelos.getColumnModel().getColumn(i).setPreferredWidth(anchos[i]);
 		}
@@ -212,21 +252,16 @@ public class PanelVuelos extends JPanel {
 		gbcScroll.insets = new Insets(0, 0, 12, 0);
 		panelTabla.add(scrollPane, gbcScroll);
 
-		// Barra inferior de botones de la tabla
 		JPanel panelBotonesTabla = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
 		panelBotonesTabla.setBackground(fondoTarjeta);
 
 		JButton btnEditar = new JButton("Editar");
 		estilizarBoton(btnEditar, botonNeutro, textoPrincipal);
 
-		JButton btnCambiarEstado = new JButton("Cambiar Estado");
-		estilizarBoton(btnCambiarEstado, botonNeutro, textoPrincipal);
-
 		JButton btnEliminar = new JButton("Eliminar");
 		estilizarBoton(btnEliminar, botonPeligro, textoPrincipal);
 
 		panelBotonesTabla.add(btnEditar);
-		panelBotonesTabla.add(btnCambiarEstado);
 		panelBotonesTabla.add(btnEliminar);
 
 		GridBagConstraints gbcBotonesTabla = new GridBagConstraints();
@@ -293,14 +328,6 @@ public class PanelVuelos extends JPanel {
 		campo.setBorder(BorderFactory.createLineBorder(borde));
 	}
 
-	private void estilizarCombo(JComboBox<String> combo, Color fondo, Color texto, Color borde) {
-		combo.setBackground(fondo);
-		combo.setForeground(texto);
-		combo.setPreferredSize(new Dimension(140, 30));
-		combo.setFont(new Font("SansSerif", Font.PLAIN, 12));
-		combo.setBorder(BorderFactory.createLineBorder(borde));
-	}
-
 	private void estilizarBoton(JButton boton, Color fondo, Color texto) {
 		boton.setBackground(fondo);
 		boton.setForeground(texto);
@@ -308,5 +335,11 @@ public class PanelVuelos extends JPanel {
 		boton.setFocusPainted(false);
 		boton.setPreferredSize(new Dimension(125, 32));
 		boton.setBorder(BorderFactory.createEmptyBorder(6, 12, 6, 12));
+	}
+	
+	private void guardarVueloEnBaseDatos(){
+	
+		
+		
 	}
 }

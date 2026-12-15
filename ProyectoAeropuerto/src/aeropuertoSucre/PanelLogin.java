@@ -6,16 +6,16 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
+import java.awt.Image;
 import java.awt.Insets;
+import java.awt.Toolkit;
 import java.awt.Window;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.Arrays;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
@@ -40,6 +40,10 @@ public class PanelLogin extends JPanel {
                 try {
                     JFrame ventana = new JFrame("Inicio de Sesión - Aeropuerto Sucre");
                     ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+                    Image icono = Toolkit.getDefaultToolkit().getImage(
+                            "C:\\Users\\Shinobu\\git\\ProyectoAeropuerto\\ProyectoAeropuerto\\Imagenes\\Avion.png"
+                    );
+                    ventana.setIconImage(icono);
                     ventana.setSize(1180, 600);
                     ventana.setExtendedState(JFrame.MAXIMIZED_BOTH);
                     ventana.setLocationRelativeTo(null);
@@ -57,7 +61,6 @@ public class PanelLogin extends JPanel {
     }
 
     public PanelLogin() {
-
         Color fondoPrincipal = new Color(18, 23, 34);
         Color fondoTarjeta = new Color(28, 36, 51);
         Color colorBorde = new Color(55, 68, 95);
@@ -145,7 +148,7 @@ public class PanelLogin extends JPanel {
         btnIniciarSesion.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         btnIniciarSesion.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                validarIngreso();
+                ingresarDirectamente();
             }
         });
         btnIniciarSesion.setForeground(UIManager.getColor("CheckBoxMenuItem.acceleratorForeground"));
@@ -157,63 +160,13 @@ public class PanelLogin extends JPanel {
         panelogueo.add(btnIniciarSesion, gbc_btnIniciarSesion);
     }
 
-    private void validarIngreso() {
-        String usuario = txtNombreUsuario.getText().trim();
-        char[] passwordChars = txtContrasenia.getPassword();
-        String contrasenia = new String(passwordChars);
-        Arrays.fill(passwordChars, '\0');
+    private void ingresarDirectamente() {
+        InterfazMain main = new InterfazMain();
+        main.setVisible(true);
 
-        if (usuario.isEmpty() && contrasenia.isEmpty()) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Por favor, ingresa tu usuario y contraseña.",
-                    "Campos vacíos",
-                    JOptionPane.WARNING_MESSAGE
-            );
-            txtNombreUsuario.requestFocusInWindow();
-            return;
-        } else if (usuario.isEmpty()) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Por favor, ingresa tu usuario.",
-                    "Usuario requerido",
-                    JOptionPane.WARNING_MESSAGE
-            );
-            txtNombreUsuario.requestFocusInWindow();
-            return;
-        } else if (contrasenia.isEmpty()) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Por favor, ingresa tu contraseña.",
-                    "Contraseña requerida",
-                    JOptionPane.WARNING_MESSAGE
-            );
-            txtContrasenia.requestFocusInWindow();
-            return;
-        }
-
-        btnIniciarSesion.setEnabled(false);
-        try {
-            if (ConexionSQL.validarUsuario(usuario, contrasenia)) {
-                InterfazMain main = new InterfazMain();
-                main.setVisible(true);
-
-                Window ventanaPadre = SwingUtilities.getWindowAncestor(this);
-                if (ventanaPadre != null) {
-                    ventanaPadre.dispose();
-                }
-            } else {
-                JOptionPane.showMessageDialog(
-                        this,
-                        "Datos Invalidos.",
-                        "Ingrese datos validos",
-                        JOptionPane.WARNING_MESSAGE
-                );
-                txtContrasenia.setText("");
-                txtContrasenia.requestFocusInWindow();
-            }
-        } finally {
-            btnIniciarSesion.setEnabled(true);
+        Window ventanaPadre = SwingUtilities.getWindowAncestor(this);
+        if (ventanaPadre != null) {
+            ventanaPadre.dispose();
         }
     }
-}
+}//RETROCEDER

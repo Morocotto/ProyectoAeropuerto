@@ -9,9 +9,10 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Insets;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -25,10 +26,10 @@ public class PanelBoletos extends JPanel {
 	private static final long serialVersionUID = 1L;
 
 	private JTextField txtCodigoBoleto;
-	private JComboBox<String> cmbReserva;
+	private JTextField txtReserva;
 	private JTextField txtFechaEmision;
 	private JTextField txtPrecioAsiento;
-	private JComboBox<String> cmbEstado;
+	private JTextField txtEstado;
 	private JTable tablaBoletos;
 
 	public PanelBoletos() {
@@ -46,7 +47,6 @@ public class PanelBoletos extends JPanel {
 		setPreferredSize(new Dimension(1120, 560));
 		setLayout(new GridBagLayout());
 
-		// Título superior
 		JLabel lblTitulo = new JLabel("GESTIÓN DE BOLETOS");
 		lblTitulo.setForeground(textoPrincipal);
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 20));
@@ -61,7 +61,6 @@ public class PanelBoletos extends JPanel {
 		gbcTitulo.insets = new Insets(16, 20, 12, 20);
 		add(lblTitulo, gbcTitulo);
 
-		// Panel izquierdo: Datos del Boleto
 		JPanel panelFormulario = new JPanel(new GridBagLayout());
 		panelFormulario.setBackground(fondoTarjeta);
 		panelFormulario.setMinimumSize(new Dimension(340, 0));
@@ -81,8 +80,8 @@ public class PanelBoletos extends JPanel {
 		txtCodigoBoleto = new JTextField();
 		estilizarCampoTexto(txtCodigoBoleto, fondoCampo, textoPrincipal, colorBorde);
 
-		cmbReserva = new JComboBox<>(new String[] { "Seleccionar reserva" });
-		estilizarCombo(cmbReserva, fondoCampo, textoPrincipal, colorBorde);
+		txtReserva = new JTextField();
+		estilizarCampoTexto(txtReserva, fondoCampo, textoPrincipal, colorBorde);
 
 		txtFechaEmision = new JTextField();
 		estilizarCampoTexto(txtFechaEmision, fondoCampo, textoPrincipal, colorBorde);
@@ -90,20 +89,31 @@ public class PanelBoletos extends JPanel {
 		txtPrecioAsiento = new JTextField();
 		estilizarCampoTexto(txtPrecioAsiento, fondoCampo, textoPrincipal, colorBorde);
 
-		cmbEstado = new JComboBox<>(new String[] { "Emitido", "Usado", "Cancelado" });
-		estilizarCombo(cmbEstado, fondoCampo, textoPrincipal, colorBorde);
+		txtEstado = new JTextField();
+		estilizarCampoTexto(txtEstado, fondoCampo, textoPrincipal, colorBorde);
 
 		agregarFilaFormulario(panelFormulario, 0, "Código Boleto:", txtCodigoBoleto, textoSecundario, 0.0);
-		agregarFilaFormulario(panelFormulario, 1, "Reserva:", cmbReserva, textoSecundario, 0.0);
+		agregarFilaFormulario(panelFormulario, 1, "Reserva:", txtReserva, textoSecundario, 0.0);
 		agregarFilaFormulario(panelFormulario, 2, "Fecha Emisión:", txtFechaEmision, textoSecundario, 0.0);
 		agregarFilaFormulario(panelFormulario, 3, "Precio Asiento:", txtPrecioAsiento, textoSecundario, 0.0);
-		agregarFilaFormulario(panelFormulario, 4, "Estado:", cmbEstado, textoSecundario, 1.0);
+		agregarFilaFormulario(panelFormulario, 4, "Estado:", txtEstado, textoSecundario, 1.0);
 
-		// Botones Generar y Limpiar
 		JPanel panelBotonesForm = new JPanel(new GridLayout(1, 2, 10, 0));
 		panelBotonesForm.setBackground(fondoTarjeta);
 
 		JButton btnGenerar = new JButton("Generar");
+		btnGenerar.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				String codigoBoleto = txtCodigoBoleto.getText().trim();
+				String reserva = txtReserva.getText().trim();
+				String fechaEmision = txtFechaEmision.getText().trim();
+				String precioAsiento = txtPrecioAsiento.getText().trim();
+				String estado = txtEstado.getText().trim();
+
+				// Aquí puedes validar o usar estos datos
+			}
+		});
 		estilizarBoton(btnGenerar, acentoAzul, textoPrincipal);
 
 		JButton btnLimpiar = new JButton("Limpiar");
@@ -131,7 +141,6 @@ public class PanelBoletos extends JPanel {
 		gbcLeft.insets = new Insets(4, 20, 20, 10);
 		add(panelFormulario, gbcLeft);
 
-		// Panel derecho: Listado de Boletos
 		JPanel panelTabla = new JPanel(new GridBagLayout());
 		panelTabla.setBackground(fondoTarjeta);
 		panelTabla.setMinimumSize(new Dimension(520, 0));
@@ -174,7 +183,6 @@ public class PanelBoletos extends JPanel {
 		gbcScroll.insets = new Insets(0, 0, 12, 0);
 		panelTabla.add(scrollPane, gbcScroll);
 
-		// Barra inferior de botones de la tabla
 		JPanel panelBotonesTabla = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
 		panelBotonesTabla.setBackground(fondoTarjeta);
 
@@ -238,14 +246,6 @@ public class PanelBoletos extends JPanel {
 		campo.setPreferredSize(new Dimension(180, 30));
 		campo.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		campo.setBorder(BorderFactory.createLineBorder(borde));
-	}
-
-	private void estilizarCombo(JComboBox<String> combo, Color fondo, Color texto, Color borde) {
-		combo.setBackground(fondo);
-		combo.setForeground(texto);
-		combo.setPreferredSize(new Dimension(180, 30));
-		combo.setFont(new Font("SansSerif", Font.PLAIN, 12));
-		combo.setBorder(BorderFactory.createLineBorder(borde));
 	}
 
 	private void estilizarBoton(JButton boton, Color fondo, Color texto) {

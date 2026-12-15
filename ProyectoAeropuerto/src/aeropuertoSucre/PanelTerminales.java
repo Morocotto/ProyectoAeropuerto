@@ -9,9 +9,10 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Insets;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -28,7 +29,7 @@ public class PanelTerminales extends JPanel {
 	private JTextField txtUbicacion;
 	private JTextField txtCapacidad;
 	private JTextField txtServicio;
-	private JComboBox<String> cmbEstado;
+	private JTextField txtEstado;
 	private JTable tablaTerminales;
 
 	public PanelTerminales() {
@@ -46,7 +47,6 @@ public class PanelTerminales extends JPanel {
 		setPreferredSize(new Dimension(1120, 560));
 		setLayout(new GridBagLayout());
 
-		// Título superior
 		JLabel lblTitulo = new JLabel("GESTIÓN DE TERMINALES");
 		lblTitulo.setForeground(textoPrincipal);
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 20));
@@ -61,7 +61,6 @@ public class PanelTerminales extends JPanel {
 		gbcTitulo.insets = new Insets(16, 20, 12, 20);
 		add(lblTitulo, gbcTitulo);
 
-		// Panel izquierdo: Datos de la Terminal
 		JPanel panelFormulario = new JPanel(new GridBagLayout());
 		panelFormulario.setBackground(fondoTarjeta);
 		panelFormulario.setMinimumSize(new Dimension(340, 0));
@@ -90,20 +89,31 @@ public class PanelTerminales extends JPanel {
 		txtServicio = new JTextField();
 		estilizarCampoTexto(txtServicio, fondoCampo, textoPrincipal, colorBorde);
 
-		cmbEstado = new JComboBox<>(new String[] { "Operativa", "Mantenimiento", "Cerrada" });
-		estilizarCombo(cmbEstado, fondoCampo, textoPrincipal, colorBorde);
+		txtEstado = new JTextField();
+		estilizarCampoTexto(txtEstado, fondoCampo, textoPrincipal, colorBorde);
 
 		agregarFilaFormulario(panelFormulario, 0, "Nombre Terminal:", txtNombreTerminal, textoSecundario, 0.0);
 		agregarFilaFormulario(panelFormulario, 1, "Ubicación:", txtUbicacion, textoSecundario, 0.0);
 		agregarFilaFormulario(panelFormulario, 2, "Capacidad:", txtCapacidad, textoSecundario, 0.0);
 		agregarFilaFormulario(panelFormulario, 3, "Servicio:", txtServicio, textoSecundario, 0.0);
-		agregarFilaFormulario(panelFormulario, 4, "Estado:", cmbEstado, textoSecundario, 1.0);
+		agregarFilaFormulario(panelFormulario, 4, "Estado:", txtEstado, textoSecundario, 1.0);
 
-		// Botones Guardar y Limpiar
 		JPanel panelBotonesForm = new JPanel(new GridLayout(1, 2, 10, 0));
 		panelBotonesForm.setBackground(fondoTarjeta);
 
 		JButton btnGuardar = new JButton("Guardar");
+		btnGuardar.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				String nombreTerminal = txtNombreTerminal.getText().trim();
+				String ubicacion = txtUbicacion.getText().trim();
+				String capacidad = txtCapacidad.getText().trim();
+				String servicio = txtServicio.getText().trim();
+				String estado = txtEstado.getText().trim();
+
+				// Aquí puedes validar o usar estos datos
+			}
+		});
 		estilizarBoton(btnGuardar, acentoAzul, textoPrincipal);
 
 		JButton btnLimpiar = new JButton("Limpiar");
@@ -131,7 +141,6 @@ public class PanelTerminales extends JPanel {
 		gbcLeft.insets = new Insets(4, 20, 20, 10);
 		add(panelFormulario, gbcLeft);
 
-		// Panel derecho: Listado de Terminales
 		JPanel panelTabla = new JPanel(new GridBagLayout());
 		panelTabla.setBackground(fondoTarjeta);
 		panelTabla.setMinimumSize(new Dimension(520, 0));
@@ -174,21 +183,16 @@ public class PanelTerminales extends JPanel {
 		gbcScroll.insets = new Insets(0, 0, 12, 0);
 		panelTabla.add(scrollPane, gbcScroll);
 
-		// Barra inferior de botones de la tabla
 		JPanel panelBotonesTabla = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
 		panelBotonesTabla.setBackground(fondoTarjeta);
 
 		JButton btnEditar = new JButton("Editar");
 		estilizarBoton(btnEditar, botonNeutro, textoPrincipal);
 
-		JButton btnConsultarEstado = new JButton("Consultar Estado");
-		estilizarBoton(btnConsultarEstado, botonNeutro, textoPrincipal);
-
 		JButton btnEliminar = new JButton("Eliminar");
 		estilizarBoton(btnEliminar, botonPeligro, textoPrincipal);
 
 		panelBotonesTabla.add(btnEditar);
-		panelBotonesTabla.add(btnConsultarEstado);
 		panelBotonesTabla.add(btnEliminar);
 
 		GridBagConstraints gbcBotonesTabla = new GridBagConstraints();
@@ -242,14 +246,6 @@ public class PanelTerminales extends JPanel {
 		campo.setPreferredSize(new Dimension(180, 30));
 		campo.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		campo.setBorder(BorderFactory.createLineBorder(borde));
-	}
-
-	private void estilizarCombo(JComboBox<String> combo, Color fondo, Color texto, Color borde) {
-		combo.setBackground(fondo);
-		combo.setForeground(texto);
-		combo.setPreferredSize(new Dimension(180, 30));
-		combo.setFont(new Font("SansSerif", Font.PLAIN, 12));
-		combo.setBorder(BorderFactory.createLineBorder(borde));
 	}
 
 	private void estilizarBoton(JButton boton, Color fondo, Color texto) {

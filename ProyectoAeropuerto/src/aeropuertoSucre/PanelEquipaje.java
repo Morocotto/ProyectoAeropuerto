@@ -9,9 +9,10 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Insets;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -24,8 +25,8 @@ public class PanelEquipaje extends JPanel {
 
 	private static final long serialVersionUID = 1L;
 
-	private JComboBox<String> cmbPasajero;
-	private JComboBox<String> cmbTipoEquipaje;
+	private JTextField txtPasajero;
+	private JTextField txtTipoEquipaje;
 	private JTextField txtPeso;
 	private JTable tablaEquipaje;
 
@@ -47,7 +48,6 @@ public class PanelEquipaje extends JPanel {
 		setPreferredSize(new Dimension(1120, 560));
 		setLayout(new GridBagLayout());
 
-		// Título superior
 		JLabel lblTitulo = new JLabel("GESTIÓN DE EQUIPAJE");
 		lblTitulo.setForeground(textoPrincipal);
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 20));
@@ -62,7 +62,6 @@ public class PanelEquipaje extends JPanel {
 		gbcTitulo.insets = new Insets(16, 20, 12, 20);
 		add(lblTitulo, gbcTitulo);
 
-		// Panel izquierdo: Datos del Equipaje
 		JPanel panelFormulario = new JPanel(new GridBagLayout());
 		panelFormulario.setBackground(fondoTarjeta);
 		panelFormulario.setMinimumSize(new Dimension(340, 0));
@@ -79,24 +78,33 @@ public class PanelEquipaje extends JPanel {
 				BorderFactory.createEmptyBorder(14, 14, 14, 14)
 		));
 
-		cmbPasajero = new JComboBox<>(new String[] { "Seleccionar pasajero" });
-		estilizarCombo(cmbPasajero, fondoCampo, textoPrincipal, colorBorde);
+		txtPasajero = new JTextField();
+		estilizarCampoTexto(txtPasajero, fondoCampo, textoPrincipal, colorBorde);
 
-		cmbTipoEquipaje = new JComboBox<>(new String[] { "Maleta de Mano", "Facturado", "Especial" });
-		estilizarCombo(cmbTipoEquipaje, fondoCampo, textoPrincipal, colorBorde);
+		txtTipoEquipaje = new JTextField();
+		estilizarCampoTexto(txtTipoEquipaje, fondoCampo, textoPrincipal, colorBorde);
 
 		txtPeso = new JTextField();
 		estilizarCampoTexto(txtPeso, fondoCampo, textoPrincipal, colorBorde);
 
-		agregarFilaFormulario(panelFormulario, 0, "Pasajero:", cmbPasajero, textoSecundario, 0.0);
-		agregarFilaFormulario(panelFormulario, 1, "Tipo Equipaje:", cmbTipoEquipaje, textoSecundario, 0.0);
+		agregarFilaFormulario(panelFormulario, 0, "Pasajero:", txtPasajero, textoSecundario, 0.0);
+		agregarFilaFormulario(panelFormulario, 1, "Tipo Equipaje:", txtTipoEquipaje, textoSecundario, 0.0);
 		agregarFilaFormulario(panelFormulario, 2, "Peso (kg):", txtPeso, textoSecundario, 1.0);
 
-		// Botones Guardar y Limpiar
 		JPanel panelBotonesForm = new JPanel(new GridLayout(1, 2, 10, 0));
 		panelBotonesForm.setBackground(fondoTarjeta);
 
 		JButton btnGuardar = new JButton("Guardar");
+		btnGuardar.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				String pasajero = txtPasajero.getText().trim();
+				String tipoEquipaje = txtTipoEquipaje.getText().trim();
+				String peso = txtPeso.getText().trim();
+
+				// Aquí puedes validar o usar estos datos
+			}
+		});
 		estilizarBoton(btnGuardar, acentoAzul, textoPrincipal);
 
 		JButton btnLimpiar = new JButton("Limpiar");
@@ -124,7 +132,6 @@ public class PanelEquipaje extends JPanel {
 		gbcLeft.insets = new Insets(4, 20, 20, 10);
 		add(panelFormulario, gbcLeft);
 
-		// Panel derecho: Listado de Equipajes
 		JPanel panelTabla = new JPanel(new GridBagLayout());
 		panelTabla.setBackground(fondoTarjeta);
 		panelTabla.setMinimumSize(new Dimension(520, 0));
@@ -167,7 +174,6 @@ public class PanelEquipaje extends JPanel {
 		gbcScroll.insets = new Insets(0, 0, 12, 0);
 		panelTabla.add(scrollPane, gbcScroll);
 
-		// Barra inferior de botones de la tabla
 		JPanel panelBotonesTabla = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
 		panelBotonesTabla.setBackground(fondoTarjeta);
 
@@ -231,14 +237,6 @@ public class PanelEquipaje extends JPanel {
 		campo.setPreferredSize(new Dimension(180, 30));
 		campo.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		campo.setBorder(BorderFactory.createLineBorder(borde));
-	}
-
-	private void estilizarCombo(JComboBox<String> combo, Color fondo, Color texto, Color borde) {
-		combo.setBackground(fondo);
-		combo.setForeground(texto);
-		combo.setPreferredSize(new Dimension(180, 30));
-		combo.setFont(new Font("SansSerif", Font.PLAIN, 12));
-		combo.setBorder(BorderFactory.createLineBorder(borde));
 	}
 
 	private void estilizarBoton(JButton boton, Color fondo, Color texto) {

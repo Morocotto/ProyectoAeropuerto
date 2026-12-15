@@ -9,9 +9,10 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Insets;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -25,9 +26,11 @@ public class PanelAviones extends JPanel {
 	private static final long serialVersionUID = 1L;
 
 	private JTextField txtMatricula;
-	private JComboBox<String> cmbAerolinea;
-	private JComboBox<String> cmbTipoAvion;
-	private JComboBox<String> cmbEstado;
+	private JTextField txtAerolinea;
+	private JTextField txtTipoAvion;
+	private JTextField txtCapacidad;
+	private JTextField txtModelo;
+	private JTextField txtEstado;
 	private JTable tablaAviones;
 
 	/**
@@ -48,7 +51,6 @@ public class PanelAviones extends JPanel {
 		setPreferredSize(new Dimension(1120, 560));
 		setLayout(new GridBagLayout());
 
-		// Título superior
 		JLabel lblTitulo = new JLabel("GESTIÓN DE AVIONES");
 		lblTitulo.setForeground(textoPrincipal);
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 20));
@@ -63,7 +65,6 @@ public class PanelAviones extends JPanel {
 		gbcTitulo.insets = new Insets(16, 20, 12, 20);
 		add(lblTitulo, gbcTitulo);
 
-		// Panel izquierdo: Datos del Avión
 		JPanel panelFormulario = new JPanel(new GridBagLayout());
 		panelFormulario.setBackground(fondoTarjeta);
 		panelFormulario.setMinimumSize(new Dimension(340, 0));
@@ -83,25 +84,45 @@ public class PanelAviones extends JPanel {
 		txtMatricula = new JTextField();
 		estilizarCampoTexto(txtMatricula, fondoCampo, textoPrincipal, colorBorde);
 
-		cmbAerolinea = new JComboBox<>(new String[] { "Seleccionar aerolínea" });
-		estilizarCombo(cmbAerolinea, fondoCampo, textoPrincipal, colorBorde);
+		txtAerolinea = new JTextField();
+		estilizarCampoTexto(txtAerolinea, fondoCampo, textoPrincipal, colorBorde);
 
-		cmbTipoAvion = new JComboBox<>(new String[] { "Seleccionar tipo de avión" });
-		estilizarCombo(cmbTipoAvion, fondoCampo, textoPrincipal, colorBorde);
+		txtTipoAvion = new JTextField();
+		estilizarCampoTexto(txtTipoAvion, fondoCampo, textoPrincipal, colorBorde);
 
-		cmbEstado = new JComboBox<>(new String[] { "Operativo", "En Vuelo", "Mantenimiento", "Fuera de Servicio" });
-		estilizarCombo(cmbEstado, fondoCampo, textoPrincipal, colorBorde);
+		txtCapacidad = new JTextField();
+		estilizarCampoTexto(txtCapacidad, fondoCampo, textoPrincipal, colorBorde);
+
+		txtModelo = new JTextField();
+		estilizarCampoTexto(txtModelo, fondoCampo, textoPrincipal, colorBorde);
+
+		txtEstado = new JTextField();
+		estilizarCampoTexto(txtEstado, fondoCampo, textoPrincipal, colorBorde);
 
 		agregarFilaFormulario(panelFormulario, 0, "Matrícula:", txtMatricula, textoSecundario, 0.0);
-		agregarFilaFormulario(panelFormulario, 1, "Aerolínea:", cmbAerolinea, textoSecundario, 0.0);
-		agregarFilaFormulario(panelFormulario, 2, "Tipo de Avión:", cmbTipoAvion, textoSecundario, 0.0);
-		agregarFilaFormulario(panelFormulario, 3, "Estado:", cmbEstado, textoSecundario, 1.0);
+		agregarFilaFormulario(panelFormulario, 1, "Aerolínea:", txtAerolinea, textoSecundario, 0.0);
+		agregarFilaFormulario(panelFormulario, 2, "Tipo de Avión:", txtTipoAvion, textoSecundario, 0.0);
+		agregarFilaFormulario(panelFormulario, 3, "Capacidad:", txtCapacidad, textoSecundario, 0.0);
+		agregarFilaFormulario(panelFormulario, 4, "Modelo:", txtModelo, textoSecundario, 0.0);
+		agregarFilaFormulario(panelFormulario, 5, "Estado:", txtEstado, textoSecundario, 1.0);
 
-		// Botones Guardar y Limpiar en una fila simple
 		JPanel panelBotonesForm = new JPanel(new GridLayout(1, 2, 10, 0));
 		panelBotonesForm.setBackground(fondoTarjeta);
 
 		JButton btnGuardar = new JButton("Guardar");
+		btnGuardar.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				String matricula = txtMatricula.getText().trim();
+				String aerolinea = txtAerolinea.getText().trim();
+				String tipoAvion = txtTipoAvion.getText().trim();
+				String capacidad = txtCapacidad.getText().trim();
+				String modelo = txtModelo.getText().trim();
+				String estado = txtEstado.getText().trim();
+
+				// Aquí puedes validar o usar estos datos
+			}
+		});
 		estilizarBoton(btnGuardar, acentoAzul, textoPrincipal);
 
 		JButton btnLimpiar = new JButton("Limpiar");
@@ -112,7 +133,7 @@ public class PanelAviones extends JPanel {
 
 		GridBagConstraints gbcBotonesForm = new GridBagConstraints();
 		gbcBotonesForm.gridx = 0;
-		gbcBotonesForm.gridy = 4;
+		gbcBotonesForm.gridy = 6;
 		gbcBotonesForm.gridwidth = 2;
 		gbcBotonesForm.weightx = 1.0;
 		gbcBotonesForm.weighty = 0.0;
@@ -129,7 +150,6 @@ public class PanelAviones extends JPanel {
 		gbcLeft.insets = new Insets(4, 20, 20, 10);
 		add(panelFormulario, gbcLeft);
 
-		// Panel derecho: Listado de Aviones
 		JPanel panelTabla = new JPanel(new GridBagLayout());
 		panelTabla.setBackground(fondoTarjeta);
 		panelTabla.setMinimumSize(new Dimension(520, 0));
@@ -146,7 +166,7 @@ public class PanelAviones extends JPanel {
 				BorderFactory.createEmptyBorder(10, 12, 12, 12)
 		));
 
-		String[] columnas = { "ID", "Matrícula", "Aerolínea", "Tipo de Avión", "Estado" };
+		String[] columnas = { "ID", "Matrícula", "Aerolínea", "Tipo de Avión", "Capacidad", "Modelo", "Estado" };
 		DefaultTableModel modeloTabla = new DefaultTableModel(new Object[][] {}, columnas);
 		tablaAviones = new JTable(modeloTabla);
 		tablaAviones.setFillsViewportHeight(true);
@@ -172,21 +192,16 @@ public class PanelAviones extends JPanel {
 		gbcScroll.insets = new Insets(0, 0, 12, 0);
 		panelTabla.add(scrollPane, gbcScroll);
 
-		// Barra inferior de botones de la tabla
 		JPanel panelBotonesTabla = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
 		panelBotonesTabla.setBackground(fondoTarjeta);
 
 		JButton btnEditar = new JButton("Editar");
 		estilizarBoton(btnEditar, botonNeutro, textoPrincipal);
 
-		JButton btnCambiarEstado = new JButton("Cambiar Estado");
-		estilizarBoton(btnCambiarEstado, botonNeutro, textoPrincipal);
-
 		JButton btnEliminar = new JButton("Eliminar");
 		estilizarBoton(btnEliminar, botonPeligro, textoPrincipal);
 
 		panelBotonesTabla.add(btnEditar);
-		panelBotonesTabla.add(btnCambiarEstado);
 		panelBotonesTabla.add(btnEliminar);
 
 		GridBagConstraints gbcBotonesTabla = new GridBagConstraints();
@@ -240,14 +255,6 @@ public class PanelAviones extends JPanel {
 		campo.setPreferredSize(new Dimension(180, 30));
 		campo.setFont(new Font("SansSerif", Font.PLAIN, 12));
 		campo.setBorder(BorderFactory.createLineBorder(borde));
-	}
-
-	private void estilizarCombo(JComboBox<String> combo, Color fondo, Color texto, Color borde) {
-		combo.setBackground(fondo);
-		combo.setForeground(texto);
-		combo.setPreferredSize(new Dimension(180, 30));
-		combo.setFont(new Font("SansSerif", Font.PLAIN, 12));
-		combo.setBorder(BorderFactory.createLineBorder(borde));
 	}
 
 	private void estilizarBoton(JButton boton, Color fondo, Color texto) {

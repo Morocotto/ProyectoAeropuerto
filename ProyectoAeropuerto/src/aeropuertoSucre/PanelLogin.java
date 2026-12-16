@@ -12,10 +12,15 @@ import java.awt.Toolkit;
 import java.awt.Window;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.util.Arrays;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
@@ -26,6 +31,11 @@ import javax.swing.UIManager;
 public class PanelLogin extends JPanel {
 
     private static final long serialVersionUID = 1L;
+
+    private static final String URL =
+            "jdbc:sqlserver://localhost:1433;databaseName=AeropuertoSucre;encrypt=true;trustServerCertificate=true;";
+    private static final String USER = "Gestor_Sucre";
+    private static final String PASSWORD = "GestorAeropuerto@Usuario";
 
     private JTextField txtNombreUsuario;
     private JPasswordField txtContrasenia;
@@ -148,7 +158,7 @@ public class PanelLogin extends JPanel {
         btnIniciarSesion.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         btnIniciarSesion.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                ingresarDirectamente();
+                autenticarConBaseDatos();
             }
         });
         btnIniciarSesion.setForeground(UIManager.getColor("CheckBoxMenuItem.acceleratorForeground"));
@@ -160,7 +170,53 @@ public class PanelLogin extends JPanel {
         panelogueo.add(btnIniciarSesion, gbc_btnIniciarSesion);
     }
 
-    private void ingresarDirectamente() {
+    private void autenticarConBaseDatos() {
+        String usuario = txtNombreUsuario.getText().trim();
+        char[] claveChars = txtContrasenia.getPassword();
+        String contrasenia = new String(claveChars);
+
+        try {
+            if (usuario.isEmpty() || contrasenia.isEmpty()) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Ingresa tu usuario y contraseña.",
+                        "Campos vacíos",
+                        JOptionPane.WARNING_MESSAGE
+                );
+                return;
+            }
+
+            if (validarCredencialesEnSqlServer(usuario, contrasenia)) {
+                abrirPanelPrincipal();
+            } else {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Usuario o contraseña incorrectos.",
+                        "Acceso denegado",
+                        JOptionPane.ERROR_MESSAGE
+                );
+                txtContrasenia.setText("");
+                txtContrasenia.requestFocusInWindow();
+            }
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Error al conectar con SQL Server: " + ex.getMessage(),
+                    "Error de conexión",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        } finally {
+            Arrays.fill(claveChars, '\0');
+        }
+    }
+
+    private boolean validarCredencialesEnSqlServer(String USER, String PASSWORD) throws SQLException {
+        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD)) {
+            return conn != null && !conn.isClosed();
+        }
+    }
+
+    private void abrirPanelPrincipal() {
         InterfazMain main = new InterfazMain();
         main.setVisible(true);
 
@@ -169,4 +225,4 @@ public class PanelLogin extends JPanel {
             ventanaPadre.dispose();
         }
     }
-}//RETROCEDER
+}

@@ -21,19 +21,22 @@ import javax.swing.JTextField;
 import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableModel;
 
-public class PanelEquipaje extends JPanel {
+public class PanelPasajeros extends JPanel {
 
 	private static final long serialVersionUID = 1L;
 
 	private JTextField txtPasajero;
+	private JTextField txtCiPasajero;
 	private JTextField txtTipoEquipaje;
 	private JTextField txtPeso;
-	private JTable tablaEquipaje;
+	private JTextField txtIdEditar;
+	private JTextField txtIdEliminar;
+	private JTable tablaPasajeros;
 
 	/**
 	 * Create the panel.
 	 */
-	public PanelEquipaje() {
+	public PanelPasajeros() {
 		Color fondoPrincipal = new Color(18, 23, 34);
 		Color fondoTarjeta = new Color(25, 32, 46);
 		Color fondoCampo = new Color(36, 45, 65);
@@ -48,7 +51,7 @@ public class PanelEquipaje extends JPanel {
 		setPreferredSize(new Dimension(1120, 560));
 		setLayout(new GridBagLayout());
 
-		JLabel lblTitulo = new JLabel("GESTIÓN DE EQUIPAJE");
+		JLabel lblTitulo = new JLabel("GESTIÓN DE PASAJEROS");
 		lblTitulo.setForeground(textoPrincipal);
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 20));
 
@@ -67,7 +70,7 @@ public class PanelEquipaje extends JPanel {
 		panelFormulario.setMinimumSize(new Dimension(340, 0));
 		TitledBorder bordeFormulario = BorderFactory.createTitledBorder(
 				BorderFactory.createLineBorder(colorBorde),
-				"Datos del Equipaje",
+				"Datos del Pasajero",
 				TitledBorder.LEFT,
 				TitledBorder.TOP,
 				new Font("SansSerif", Font.PLAIN, 12),
@@ -81,6 +84,9 @@ public class PanelEquipaje extends JPanel {
 		txtPasajero = new JTextField();
 		estilizarCampoTexto(txtPasajero, fondoCampo, textoPrincipal, colorBorde);
 
+		txtCiPasajero = new JTextField();
+		estilizarCampoTexto(txtCiPasajero, fondoCampo, textoPrincipal, colorBorde);
+
 		txtTipoEquipaje = new JTextField();
 		estilizarCampoTexto(txtTipoEquipaje, fondoCampo, textoPrincipal, colorBorde);
 
@@ -88,10 +94,11 @@ public class PanelEquipaje extends JPanel {
 		estilizarCampoTexto(txtPeso, fondoCampo, textoPrincipal, colorBorde);
 
 		agregarFilaFormulario(panelFormulario, 0, "Pasajero:", txtPasajero, textoSecundario, 0.0);
-		agregarFilaFormulario(panelFormulario, 1, "Tipo Equipaje:", txtTipoEquipaje, textoSecundario, 0.0);
-		agregarFilaFormulario(panelFormulario, 2, "Peso (kg):", txtPeso, textoSecundario, 1.0);
+		agregarFilaFormulario(panelFormulario, 1, "CI Pasajero:", txtCiPasajero, textoSecundario, 0.0);
+		agregarFilaFormulario(panelFormulario, 2, "Tipo Equipaje:", txtTipoEquipaje, textoSecundario, 0.0);
+		agregarFilaFormulario(panelFormulario, 3, "Peso (kg):", txtPeso, textoSecundario, 1.0);
 
-		JPanel panelBotonesForm = new JPanel(new GridLayout(1, 2, 10, 0));
+		JPanel panelBotonesForm = new JPanel(new GridLayout(1, 1, 0, 0));
 		panelBotonesForm.setBackground(fondoTarjeta);
 
 		JButton btnGuardar = new JButton("Guardar");
@@ -99,6 +106,7 @@ public class PanelEquipaje extends JPanel {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				String pasajero = txtPasajero.getText().trim();
+				String ciPasajero = txtCiPasajero.getText().trim();
 				String tipoEquipaje = txtTipoEquipaje.getText().trim();
 				String peso = txtPeso.getText().trim();
 
@@ -107,15 +115,11 @@ public class PanelEquipaje extends JPanel {
 		});
 		estilizarBoton(btnGuardar, acentoAzul, textoPrincipal);
 
-		JButton btnLimpiar = new JButton("Limpiar");
-		estilizarBoton(btnLimpiar, botonNeutro, textoPrincipal);
-
 		panelBotonesForm.add(btnGuardar);
-		panelBotonesForm.add(btnLimpiar);
 
 		GridBagConstraints gbcBotonesForm = new GridBagConstraints();
 		gbcBotonesForm.gridx = 0;
-		gbcBotonesForm.gridy = 3;
+		gbcBotonesForm.gridy = 4;
 		gbcBotonesForm.gridwidth = 2;
 		gbcBotonesForm.weightx = 1.0;
 		gbcBotonesForm.weighty = 0.0;
@@ -137,7 +141,7 @@ public class PanelEquipaje extends JPanel {
 		panelTabla.setMinimumSize(new Dimension(520, 0));
 		TitledBorder bordeTabla = BorderFactory.createTitledBorder(
 				BorderFactory.createLineBorder(colorBorde),
-				"Listado de Equipajes",
+				"Listado de Pasajeros",
 				TitledBorder.LEFT,
 				TitledBorder.TOP,
 				new Font("SansSerif", Font.PLAIN, 12),
@@ -148,20 +152,20 @@ public class PanelEquipaje extends JPanel {
 				BorderFactory.createEmptyBorder(10, 12, 12, 12)
 		));
 
-		String[] columnas = { "ID", "Pasajero", "Tipo Equipaje", "Peso (kg)" };
+		String[] columnas = { "ID", "Pasajero", "CI Pasajero", "Tipo Equipaje", "Peso (kg)" };
 		DefaultTableModel modeloTabla = new DefaultTableModel(new Object[][] {}, columnas);
-		tablaEquipaje = new JTable(modeloTabla);
-		tablaEquipaje.setFillsViewportHeight(true);
-		tablaEquipaje.setBackground(fondoTarjeta);
-		tablaEquipaje.setForeground(textoPrincipal);
-		tablaEquipaje.setGridColor(colorBorde);
-		tablaEquipaje.setRowHeight(26);
-		tablaEquipaje.setFont(new Font("SansSerif", Font.PLAIN, 12));
-		tablaEquipaje.getTableHeader().setBackground(fondoPrincipal);
-		tablaEquipaje.getTableHeader().setForeground(textoPrincipal);
-		tablaEquipaje.getTableHeader().setFont(new Font("SansSerif", Font.BOLD, 12));
+		tablaPasajeros = new JTable(modeloTabla);
+		tablaPasajeros.setFillsViewportHeight(true);
+		tablaPasajeros.setBackground(fondoTarjeta);
+		tablaPasajeros.setForeground(textoPrincipal);
+		tablaPasajeros.setGridColor(colorBorde);
+		tablaPasajeros.setRowHeight(26);
+		tablaPasajeros.setFont(new Font("SansSerif", Font.PLAIN, 12));
+		tablaPasajeros.getTableHeader().setBackground(fondoPrincipal);
+		tablaPasajeros.getTableHeader().setForeground(textoPrincipal);
+		tablaPasajeros.getTableHeader().setFont(new Font("SansSerif", Font.BOLD, 12));
 
-		JScrollPane scrollPane = new JScrollPane(tablaEquipaje);
+		JScrollPane scrollPane = new JScrollPane(tablaPasajeros);
 		scrollPane.getViewport().setBackground(fondoTarjeta);
 		scrollPane.setBorder(BorderFactory.createLineBorder(colorBorde));
 
@@ -177,13 +181,35 @@ public class PanelEquipaje extends JPanel {
 		JPanel panelBotonesTabla = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
 		panelBotonesTabla.setBackground(fondoTarjeta);
 
+		JLabel lblIdEditar = new JLabel("ID:");
+		lblIdEditar.setForeground(textoSecundario);
+		lblIdEditar.setFont(new Font("SansSerif", Font.PLAIN, 12));
+
+		txtIdEditar = new JTextField();
+		estilizarCampoTexto(txtIdEditar, fondoCampo, textoPrincipal, colorBorde);
+		txtIdEditar.setPreferredSize(new Dimension(65, 30));
+
 		JButton btnEditar = new JButton("Editar");
 		estilizarBoton(btnEditar, botonNeutro, textoPrincipal);
+		btnEditar.setPreferredSize(new Dimension(80, 30));
+
+		JLabel lblIdEliminar = new JLabel("ID:");
+		lblIdEliminar.setForeground(textoSecundario);
+		lblIdEliminar.setFont(new Font("SansSerif", Font.PLAIN, 12));
+
+		txtIdEliminar = new JTextField();
+		estilizarCampoTexto(txtIdEliminar, fondoCampo, textoPrincipal, colorBorde);
+		txtIdEliminar.setPreferredSize(new Dimension(65, 30));
 
 		JButton btnEliminar = new JButton("Eliminar");
 		estilizarBoton(btnEliminar, botonPeligro, textoPrincipal);
+		btnEliminar.setPreferredSize(new Dimension(88, 30));
 
+		panelBotonesTabla.add(lblIdEditar);
+		panelBotonesTabla.add(txtIdEditar);
 		panelBotonesTabla.add(btnEditar);
+		panelBotonesTabla.add(lblIdEliminar);
+		panelBotonesTabla.add(txtIdEliminar);
 		panelBotonesTabla.add(btnEliminar);
 
 		GridBagConstraints gbcBotonesTabla = new GridBagConstraints();

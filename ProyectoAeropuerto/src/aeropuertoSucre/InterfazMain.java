@@ -242,8 +242,8 @@ public class InterfazMain extends JFrame {
 		JToggleButton tglbtnEquipaje = new JToggleButton("Equipaje");
 		tglbtnEquipaje.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				PanelEquipaje panelEquipaje = new PanelEquipaje();
-				MostrarPaneles(panelEquipaje);
+				PanelPasajeros panelPasajero = new PanelPasajeros();
+				MostrarPaneles(panelPasajero);
 			}
 		});
 		tglbtnEquipaje.setFont(new Font("Dialog", Font.BOLD, 12));

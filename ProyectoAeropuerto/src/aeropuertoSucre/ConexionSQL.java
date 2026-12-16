@@ -20,16 +20,16 @@ public class ConexionSQL {
     }
 
     public static boolean validarUsuario(String usuario, String contrasenia) {
-        try (Connection con = getConnection(usuario, contrasenia)) {
-            return con != null && !con.isClosed();
+        try (Connection conexion = getConnection(usuario, contrasenia)) {
+            return conexion != null && !conexion.isClosed();
         } catch (SQLException e) {
             return false;
         }
     }
 
     public static void main(String[] args) {
-        try (Connection con = getConnection()) {
-            System.out.println("¡Conectado a " + con.getCatalog() + "!");
+        try (Connection conexion = getConnection()) {
+            System.out.println("¡Conectado a " + conexion.getCatalog() + "!");
         } catch (SQLException e) {
             e.printStackTrace();
         }

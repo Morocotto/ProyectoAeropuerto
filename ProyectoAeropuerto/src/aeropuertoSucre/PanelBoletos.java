@@ -30,6 +30,8 @@ public class PanelBoletos extends JPanel {
 	private JTextField txtFechaEmision;
 	private JTextField txtPrecioAsiento;
 	private JTextField txtEstado;
+	private JTextField txtIdEditar;
+	private JTextField txtIdCancelar;
 	private JTable tablaBoletos;
 
 	public PanelBoletos() {
@@ -98,7 +100,7 @@ public class PanelBoletos extends JPanel {
 		agregarFilaFormulario(panelFormulario, 3, "Precio Asiento:", txtPrecioAsiento, textoSecundario, 0.0);
 		agregarFilaFormulario(panelFormulario, 4, "Estado:", txtEstado, textoSecundario, 1.0);
 
-		JPanel panelBotonesForm = new JPanel(new GridLayout(1, 2, 10, 0));
+		JPanel panelBotonesForm = new JPanel(new GridLayout(1, 1, 0, 0));
 		panelBotonesForm.setBackground(fondoTarjeta);
 
 		JButton btnGenerar = new JButton("Generar");
@@ -111,16 +113,11 @@ public class PanelBoletos extends JPanel {
 				String precioAsiento = txtPrecioAsiento.getText().trim();
 				String estado = txtEstado.getText().trim();
 
-				// Aquí puedes validar o usar estos datos
 			}
 		});
 		estilizarBoton(btnGenerar, acentoAzul, textoPrincipal);
 
-		JButton btnLimpiar = new JButton("Limpiar");
-		estilizarBoton(btnLimpiar, botonNeutro, textoPrincipal);
-
 		panelBotonesForm.add(btnGenerar);
-		panelBotonesForm.add(btnLimpiar);
 
 		GridBagConstraints gbcBotonesForm = new GridBagConstraints();
 		gbcBotonesForm.gridx = 0;
@@ -186,13 +183,35 @@ public class PanelBoletos extends JPanel {
 		JPanel panelBotonesTabla = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
 		panelBotonesTabla.setBackground(fondoTarjeta);
 
+		JLabel lblIdEditar = new JLabel("ID:");
+		lblIdEditar.setForeground(textoSecundario);
+		lblIdEditar.setFont(new Font("SansSerif", Font.PLAIN, 12));
+
+		txtIdEditar = new JTextField();
+		estilizarCampoTexto(txtIdEditar, fondoCampo, textoPrincipal, colorBorde);
+		txtIdEditar.setPreferredSize(new Dimension(65, 30));
+
 		JButton btnEditar = new JButton("Editar");
 		estilizarBoton(btnEditar, botonNeutro, textoPrincipal);
+		btnEditar.setPreferredSize(new Dimension(80, 30));
+
+		JLabel lblIdCancelar = new JLabel("ID:");
+		lblIdCancelar.setForeground(textoSecundario);
+		lblIdCancelar.setFont(new Font("SansSerif", Font.PLAIN, 12));
+
+		txtIdCancelar = new JTextField();
+		estilizarCampoTexto(txtIdCancelar, fondoCampo, textoPrincipal, colorBorde);
+		txtIdCancelar.setPreferredSize(new Dimension(65, 30));
 
 		JButton btnCancelarBoleto = new JButton("Cancelar Boleto");
 		estilizarBoton(btnCancelarBoleto, botonPeligro, textoPrincipal);
+		btnCancelarBoleto.setPreferredSize(new Dimension(125, 30));
 
+		panelBotonesTabla.add(lblIdEditar);
+		panelBotonesTabla.add(txtIdEditar);
 		panelBotonesTabla.add(btnEditar);
+		panelBotonesTabla.add(lblIdCancelar);
+		panelBotonesTabla.add(txtIdCancelar);
 		panelBotonesTabla.add(btnCancelarBoleto);
 
 		GridBagConstraints gbcBotonesTabla = new GridBagConstraints();

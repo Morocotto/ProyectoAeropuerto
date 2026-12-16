@@ -11,6 +11,14 @@ import java.awt.GridLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -30,10 +38,12 @@ public class PanelVuelos extends JPanel {
 	private JTextField txtCodigoIata;
 	private JTextField txtAerolinea;
 	private JTextField txtAvion;
-	private JTextField txtFechaLlegada;
 	private JTextField txtFechaSalida;
+	private JTextField txtFechaLlegada;
 	private JTextField txtTripulacion;
 	private JTextField txtEstado;
+	private JTextField txtIdEditar;
+	private JTextField txtIdEliminar;
 	private JTable tablaVuelos;
 
 	public PanelVuelos() {
@@ -93,11 +103,11 @@ public class PanelVuelos extends JPanel {
 		txtAvion = new JTextField();
 		estilizarCampoTexto(txtAvion, fondoCampo, textoPrincipal, colorBorde);
 
-		txtFechaLlegada = new JTextField();
-		estilizarCampoTexto(txtFechaLlegada, fondoCampo, textoPrincipal, colorBorde);
-
 		txtFechaSalida = new JTextField();
 		estilizarCampoTexto(txtFechaSalida, fondoCampo, textoPrincipal, colorBorde);
+
+		txtFechaLlegada = new JTextField();
+		estilizarCampoTexto(txtFechaLlegada, fondoCampo, textoPrincipal, colorBorde);
 
 		txtTripulacion = new JTextField();
 		estilizarCampoTexto(txtTripulacion, fondoCampo, textoPrincipal, colorBorde);
@@ -111,13 +121,13 @@ public class PanelVuelos extends JPanel {
 		agregarCeldaCampo(panelFormulario, 1, 0, "Aerolínea:", txtAerolinea, textoSecundario, 0.0);
 		agregarCeldaCampo(panelFormulario, 1, 1, "Avión:", txtAvion, textoSecundario, 0.0);
 
-		agregarCeldaCampo(panelFormulario, 2, 0, "Fecha Llegada:", txtFechaLlegada, textoSecundario, 0.0);
-		agregarCeldaCampo(panelFormulario, 2, 1, "Fecha Salida:", txtFechaSalida, textoSecundario, 0.0);
+		agregarCeldaCampo(panelFormulario, 2, 0, "Fecha Salida:", txtFechaSalida, textoSecundario, 0.0);
+		agregarCeldaCampo(panelFormulario, 2, 1, "Fecha Llegada:", txtFechaLlegada, textoSecundario, 0.0);
 
 		agregarCeldaCampo(panelFormulario, 3, 0, "Tripulación:", txtTripulacion, textoSecundario, 1.0);
 		agregarCeldaCampo(panelFormulario, 3, 1, "Estado:", txtEstado, textoSecundario, 1.0);
 
-		JPanel panelBotonesForm = new JPanel(new GridLayout(1, 2, 12, 0));
+		JPanel panelBotonesForm = new JPanel(new GridLayout(1, 1, 0, 0));
 		panelBotonesForm.setBackground(fondoTarjeta);
 
 		JButton btnGuardar = new JButton("Guardar");
@@ -128,20 +138,69 @@ public class PanelVuelos extends JPanel {
 				String codigo_IATA = txtCodigoIata.getText().trim();
 				String nombre_aerolinea = txtAerolinea.getText().trim();
 				String matricula_avion = txtAvion.getText().trim();
-				String fecha_llegada_vuelo = txtFechaLlegada.getText().trim();
-				String fecha_salida_vuelo = txtFechaSalida.getText().trim();
+				String fecha_salida = txtFechaSalida.getText().trim();
+				String fecha_llegada = txtFechaLlegada.getText().trim();
 				String estado_vuelo = txtEstado.getText().trim();
-				String texto = txtTripulacion.getText().trim();
+				String tripulacion_vuelo = txtTripulacion.getText().trim();
 
 				if (numero_vuelo.isEmpty() || codigo_IATA.isEmpty() || nombre_aerolinea.isEmpty()
-						|| matricula_avion.isEmpty() || fecha_llegada_vuelo.isEmpty()
-						|| fecha_salida_vuelo.isEmpty() || estado_vuelo.isEmpty() || texto.isEmpty()) {
+						|| matricula_avion.isEmpty() || fecha_salida.isEmpty()
+						|| fecha_llegada.isEmpty() || estado_vuelo.isEmpty() || tripulacion_vuelo.isEmpty()) {
 					JOptionPane.showMessageDialog(
 							PanelVuelos.this,
 							"Por favor completa todos los campos.",
 							"Campos incompletos",
 							JOptionPane.WARNING_MESSAGE
 					);
+					return;
+				}
+
+				LocalDate fecha_salida_vuelo;
+				LocalDate fecha_llegada_vuelo;
+				try {
+					fecha_salida_vuelo = LocalDate.parse(fecha_salida);
+					fecha_llegada_vuelo = LocalDate.parse(fecha_llegada);
+				} catch (DateTimeParseException err) {
+					JOptionPane.showMessageDialog(
+							PanelVuelos.this,
+							"Fecha mal escrita. Usa AAAA-MM-DD (ej. 2026-12-15).",
+							"Fecha inválida",
+							JOptionPane.WARNING_MESSAGE
+					);
+					txtFechaSalida.requestFocusInWindow();
+					return;
+				}
+
+				if (fecha_llegada_vuelo.isBefore(fecha_salida_vuelo)) {
+					JOptionPane.showMessageDialog(
+							PanelVuelos.this,
+							"La fecha de llegada no puede ser anterior a la fecha de salida.",
+							"Rango de fechas inválido",
+							JOptionPane.WARNING_MESSAGE
+					);
+					txtFechaLlegada.requestFocusInWindow();
+					return;
+				}
+
+				if (numero_vuelo.length() > 8) {
+					JOptionPane.showMessageDialog(
+							PanelVuelos.this,
+							"El número de vuelo debe tener máximo 8 caracteres.",
+							"Número de vuelo inválido",
+							JOptionPane.WARNING_MESSAGE
+					);
+					txtNumeroVuelo.requestFocusInWindow();
+					return;
+				}
+
+				if (codigo_IATA.length() != 3) {
+					JOptionPane.showMessageDialog(
+							PanelVuelos.this,
+							"El código IATA debe tener exactamente 3 caracteres.",
+							"Código IATA inválido",
+							JOptionPane.WARNING_MESSAGE
+					);
+					txtCodigoIata.requestFocusInWindow();
 					return;
 				}
 
@@ -160,7 +219,7 @@ public class PanelVuelos extends JPanel {
 
 				int numero;
 				try {
-					numero = Integer.parseInt(texto);
+					numero = Integer.parseInt(tripulacion_vuelo);
 				} catch (NumberFormatException ex) {
 					JOptionPane.showMessageDialog(
 							PanelVuelos.this,
@@ -172,15 +231,24 @@ public class PanelVuelos extends JPanel {
 					return;
 				}
 
+				if (numero <= 0) {
+					JOptionPane.showMessageDialog(
+							PanelVuelos.this,
+							"El número de tripulación debe ser mayor que 0.",
+							"Dato inválido",
+							JOptionPane.WARNING_MESSAGE
+					);
+					txtTripulacion.requestFocusInWindow();
+					return;
+				}
+
+				guardarVueloEnBaseDatos(numero_vuelo, codigo_IATA, nombre_aerolinea, matricula_avion,
+						fecha_llegada_vuelo, fecha_salida_vuelo, estado_vuelo, numero);
 			}
 		});
 		estilizarBoton(btnGuardar, acentoAzul, textoPrincipal);
 
-		JButton btnLimpiar = new JButton("Limpiar");
-		estilizarBoton(btnLimpiar, botonNeutro, textoPrincipal);
-
 		panelBotonesForm.add(btnGuardar);
-		panelBotonesForm.add(btnLimpiar);
 
 		GridBagConstraints gbcBotonesForm = new GridBagConstraints();
 		gbcBotonesForm.gridx = 0;
@@ -255,13 +323,35 @@ public class PanelVuelos extends JPanel {
 		JPanel panelBotonesTabla = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
 		panelBotonesTabla.setBackground(fondoTarjeta);
 
+		JLabel lblIdEditar = new JLabel("ID:");
+		lblIdEditar.setForeground(textoSecundario);
+		lblIdEditar.setFont(new Font("SansSerif", Font.PLAIN, 12));
+
+		txtIdEditar = new JTextField();
+		estilizarCampoTexto(txtIdEditar, fondoCampo, textoPrincipal, colorBorde);
+		txtIdEditar.setPreferredSize(new Dimension(65, 30));
+
 		JButton btnEditar = new JButton("Editar");
 		estilizarBoton(btnEditar, botonNeutro, textoPrincipal);
+		btnEditar.setPreferredSize(new Dimension(80, 30));
+
+		JLabel lblIdEliminar = new JLabel("ID:");
+		lblIdEliminar.setForeground(textoSecundario);
+		lblIdEliminar.setFont(new Font("SansSerif", Font.PLAIN, 12));
+
+		txtIdEliminar = new JTextField();
+		estilizarCampoTexto(txtIdEliminar, fondoCampo, textoPrincipal, colorBorde);
+		txtIdEliminar.setPreferredSize(new Dimension(65, 30));
 
 		JButton btnEliminar = new JButton("Eliminar");
 		estilizarBoton(btnEliminar, botonPeligro, textoPrincipal);
+		btnEliminar.setPreferredSize(new Dimension(88, 30));
 
+		panelBotonesTabla.add(lblIdEditar);
+		panelBotonesTabla.add(txtIdEditar);
 		panelBotonesTabla.add(btnEditar);
+		panelBotonesTabla.add(lblIdEliminar);
+		panelBotonesTabla.add(txtIdEliminar);
 		panelBotonesTabla.add(btnEliminar);
 
 		GridBagConstraints gbcBotonesTabla = new GridBagConstraints();
@@ -336,10 +426,70 @@ public class PanelVuelos extends JPanel {
 		boton.setPreferredSize(new Dimension(125, 32));
 		boton.setBorder(BorderFactory.createEmptyBorder(6, 12, 6, 12));
 	}
-	
-	private void guardarVueloEnBaseDatos(){
-	
-		
-		
+
+	private void guardarVueloEnBaseDatos(String numero_vuelo, String codigo_IATA, String nombre_aerolinea,
+			String matricula_avion, LocalDate fecha_llegada_vuelo, LocalDate fecha_salida_vuelo,
+			String estado_vuelo, int tripulacion_vuelo) {
+		Connection conexion = null;
+		try {
+			conexion = ConexionSQL.getConnection();
+			conexion.setAutoCommit(false);
+
+			String sqlVuelo = "INSERT INTO dbo.vuelos (numero_vuelo, estado_vuelo, codigo_IATA, tripulacion_vuelo, "
+					+ "nombre_aerolinea, fecha_llegada_vuelo, fecha_salida_vuelo, matricula_avion, id_terminal) "
+					+ "VALUES (?,?,?,?,?,?,?,?,?)";
+			PreparedStatement ps1 = conexion.prepareStatement(sqlVuelo, Statement.RETURN_GENERATED_KEYS);
+			ps1.setString(1, numero_vuelo);
+			ps1.setString(2, estado_vuelo);
+			ps1.setString(3, codigo_IATA);
+			ps1.setInt(4, tripulacion_vuelo);
+			ps1.setString(5, nombre_aerolinea);
+			ps1.setDate(6, java.sql.Date.valueOf(fecha_llegada_vuelo));
+			ps1.setDate(7, java.sql.Date.valueOf(fecha_salida_vuelo));
+			ps1.setString(8, matricula_avion);
+			ps1.setInt(9, 1);
+
+			ps1.executeUpdate();
+
+			int idVueloGenerado = -1;
+			try (ResultSet rs = ps1.getGeneratedKeys()) {
+				if (rs.next()) {
+					idVueloGenerado = rs.getInt(1);
+				}
+			}
+
+			conexion.commit();
+
+			DefaultTableModel modelo = (DefaultTableModel) tablaVuelos.getModel();
+			modelo.addRow(new Object[] {
+					idVueloGenerado > 0 ? idVueloGenerado : null,
+					numero_vuelo,
+					codigo_IATA,
+					nombre_aerolinea,
+					matricula_avion,
+					fecha_llegada_vuelo,
+					fecha_salida_vuelo,
+					tripulacion_vuelo,
+					estado_vuelo
+			});
+
+			JOptionPane.showMessageDialog(this, "Vuelo guardado correctamente (ID: " + idVueloGenerado + ").");
+		} catch (SQLException e) {
+			if (conexion != null) {
+				try {
+					conexion.rollback();
+				} catch (SQLException exRollback) {
+				}
+			}
+			JOptionPane.showMessageDialog(this, "Error de conexión o SQL: " + e.getMessage());
+		} finally {
+			if (conexion != null) {
+				try {
+					conexion.setAutoCommit(true);
+					conexion.close();
+				} catch (SQLException exClose) {
+				}
+			}
+		}
 	}
 }

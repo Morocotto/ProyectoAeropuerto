@@ -93,6 +93,23 @@ public class InterfazMain extends JFrame {
 		ImagenAeropuerto.repaint();
 	}
 
+	private JToggleButton crearTab(String texto, ButtonGroup grupo, ActionListener accion) {
+		JToggleButton boton = new JToggleButton(texto);
+		boton.addActionListener(accion);
+		boton.setFont(new Font("Dialog", Font.BOLD, 12));
+		boton.setForeground(Color.WHITE);
+		boton.setBackground(BG_TOPBAR);
+		boton.setBorder(BorderFactory.createEmptyBorder());
+		boton.setBorderPainted(false);
+		boton.setFocusPainted(false);
+		boton.setContentAreaFilled(false);
+		boton.setOpaque(true);
+		boton.setMargin(new Insets(0, 0, 0, 0));
+		boton.addChangeListener(e -> boton.setBackground(boton.isSelected() ? TAB_ACTIVE : BG_TOPBAR));
+		grupo.add(boton);
+		return boton;
+	}
+
 	public InterfazMain() {
 		setIconImage(Toolkit.getDefaultToolkit().getImage(
 				"C:\\Users\\Shinobu\\git\\ProyectoAeropuerto\\ProyectoAeropuerto\\Imagenes\\Avion.png"));
@@ -197,109 +214,10 @@ public class InterfazMain extends JFrame {
 
 		ButtonGroup grupoTabs = new ButtonGroup();
 
-		JToggleButton tglbtnNewToggleButton = new JToggleButton("Vuelos");
-		tglbtnNewToggleButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				PanelVuelos panelVuelo = new PanelVuelos();
-				MostrarPaneles(panelVuelo);
-			}
-		});
-		tglbtnNewToggleButton.setFont(new Font("Dialog", Font.BOLD, 12));
-		tglbtnNewToggleButton.setForeground(Color.WHITE);
-		tglbtnNewToggleButton.setBackground(new Color(28, 36, 51));
-		tglbtnNewToggleButton.setBorder(BorderFactory.createEmptyBorder());
-		tglbtnNewToggleButton.setBorderPainted(false);
-		tglbtnNewToggleButton.setFocusPainted(false);
-		tglbtnNewToggleButton.setContentAreaFilled(false);
-		tglbtnNewToggleButton.setOpaque(true);
-		tglbtnNewToggleButton.setMargin(new Insets(0, 0, 0, 0));
-		tglbtnNewToggleButton.addChangeListener(
-				e -> tglbtnNewToggleButton.setBackground(tglbtnNewToggleButton.isSelected() ? TAB_ACTIVE : BG_TOPBAR));
-		grupoTabs.add(tglbtnNewToggleButton);
-		panelTabs.add(tglbtnNewToggleButton);
-
-		JToggleButton tglbtnTerminales = new JToggleButton("Terminales");
-		tglbtnTerminales.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				PanelTerminales panelTerminales = new PanelTerminales();
-				MostrarPaneles(panelTerminales);
-			}
-		});
-		tglbtnTerminales.setFont(new Font("Dialog", Font.BOLD, 12));
-		tglbtnTerminales.setForeground(Color.WHITE);
-		tglbtnTerminales.setBackground(BG_TOPBAR);
-		tglbtnTerminales.setBorder(BorderFactory.createEmptyBorder());
-		tglbtnTerminales.setBorderPainted(false);
-		tglbtnTerminales.setFocusPainted(false);
-		tglbtnTerminales.setContentAreaFilled(false);
-		tglbtnTerminales.setOpaque(true);
-		tglbtnTerminales.setMargin(new Insets(0, 0, 0, 0));
-		tglbtnTerminales.addChangeListener(
-				e -> tglbtnTerminales.setBackground(tglbtnTerminales.isSelected() ? TAB_ACTIVE : BG_TOPBAR));
-		grupoTabs.add(tglbtnTerminales);
-		panelTabs.add(tglbtnTerminales);
-
-		JToggleButton tglbtnEquipaje = new JToggleButton("Equipaje");
-		tglbtnEquipaje.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				PanelPasajeros panelPasajero = new PanelPasajeros();
-				MostrarPaneles(panelPasajero);
-			}
-		});
-		tglbtnEquipaje.setFont(new Font("Dialog", Font.BOLD, 12));
-		tglbtnEquipaje.setForeground(Color.WHITE);
-		tglbtnEquipaje.setBackground(BG_TOPBAR);
-		tglbtnEquipaje.setBorder(BorderFactory.createEmptyBorder());
-		tglbtnEquipaje.setBorderPainted(false);
-		tglbtnEquipaje.setFocusPainted(false);
-		tglbtnEquipaje.setContentAreaFilled(false);
-		tglbtnEquipaje.setOpaque(true);
-		tglbtnEquipaje.setMargin(new Insets(0, 0, 0, 0));
-		tglbtnEquipaje.addChangeListener(
-				e -> tglbtnEquipaje.setBackground(tglbtnEquipaje.isSelected() ? TAB_ACTIVE : BG_TOPBAR));
-		grupoTabs.add(tglbtnEquipaje);
-		panelTabs.add(tglbtnEquipaje);
-
-		JToggleButton tglbtnBoletos = new JToggleButton("Boletos");
-		tglbtnBoletos.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				PanelBoletos panelBoletos = new PanelBoletos();
-				MostrarPaneles(panelBoletos);
-			}
-		});
-		tglbtnBoletos.setFont(new Font("Dialog", Font.BOLD, 12));
-		tglbtnBoletos.setForeground(Color.WHITE);
-		tglbtnBoletos.setBackground(BG_TOPBAR);
-		tglbtnBoletos.setBorder(BorderFactory.createEmptyBorder());
-		tglbtnBoletos.setBorderPainted(false);
-		tglbtnBoletos.setFocusPainted(false);
-		tglbtnBoletos.setContentAreaFilled(false);
-		tglbtnBoletos.setOpaque(true);
-		tglbtnBoletos.setMargin(new Insets(0, 0, 0, 0));
-		tglbtnBoletos.addChangeListener(
-				e -> tglbtnBoletos.setBackground(tglbtnBoletos.isSelected() ? TAB_ACTIVE : BG_TOPBAR));
-		grupoTabs.add(tglbtnBoletos);
-		panelTabs.add(tglbtnBoletos);
-
-		JToggleButton tglbtnAviones = new JToggleButton("Aviones");
-		tglbtnAviones.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				PanelAviones panelAviones = new PanelAviones();
-				MostrarPaneles(panelAviones);
-			}
-		});
-		tglbtnAviones.setFont(new Font("Dialog", Font.BOLD, 12));
-		tglbtnAviones.setForeground(Color.WHITE);
-		tglbtnAviones.setBackground(BG_TOPBAR);
-		tglbtnAviones.setBorder(BorderFactory.createEmptyBorder());
-		tglbtnAviones.setBorderPainted(false);
-		tglbtnAviones.setFocusPainted(false);
-		tglbtnAviones.setContentAreaFilled(false);
-		tglbtnAviones.setOpaque(true);
-		tglbtnAviones.setMargin(new Insets(0, 0, 0, 0));
-		tglbtnAviones.addChangeListener(
-				e -> tglbtnAviones.setBackground(tglbtnAviones.isSelected() ? TAB_ACTIVE : BG_TOPBAR));
-		grupoTabs.add(tglbtnAviones);
-		panelTabs.add(tglbtnAviones);
+		panelTabs.add(crearTab("Terminales", grupoTabs, e -> MostrarPaneles(new PanelTerminales())));
+		panelTabs.add(crearTab("Vuelos", grupoTabs, e -> MostrarPaneles(new PanelVuelos())));
+		panelTabs.add(crearTab("Aviones", grupoTabs, e -> MostrarPaneles(new PanelAviones())));
+		panelTabs.add(crearTab("Pasajeros", grupoTabs, e -> MostrarPaneles(new PanelPasajeros())));
+		panelTabs.add(crearTab("Boletos", grupoTabs, e -> MostrarPaneles(new PanelBoletos())));
 	}
 }

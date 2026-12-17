@@ -11,9 +11,17 @@ import java.awt.GridLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.Types;
+
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -31,13 +39,11 @@ public class PanelAviones extends JPanel {
 	private JTextField txtCapacidad;
 	private JTextField txtModelo;
 	private JTextField txtEstado;
+	private JTextField txtIdVuelo;
 	private JTextField txtIdEditar;
 	private JTextField txtIdEliminar;
 	private JTable tablaAviones;
 
-	/**
-	 * Create the panel.
-	 */
 	public PanelAviones() {
 		Color fondoPrincipal = new Color(18, 23, 34);
 		Color fondoTarjeta = new Color(25, 32, 46);
@@ -101,12 +107,16 @@ public class PanelAviones extends JPanel {
 		txtEstado = new JTextField();
 		estilizarCampoTexto(txtEstado, fondoCampo, textoPrincipal, colorBorde);
 
+		txtIdVuelo = new JTextField();
+		estilizarCampoTexto(txtIdVuelo, fondoCampo, textoPrincipal, colorBorde);
+
 		agregarFilaFormulario(panelFormulario, 0, "Matrícula:", txtMatricula, textoSecundario, 0.0);
 		agregarFilaFormulario(panelFormulario, 1, "Aerolínea:", txtAerolinea, textoSecundario, 0.0);
 		agregarFilaFormulario(panelFormulario, 2, "Tipo de Avión:", txtTipoAvion, textoSecundario, 0.0);
 		agregarFilaFormulario(panelFormulario, 3, "Capacidad:", txtCapacidad, textoSecundario, 0.0);
 		agregarFilaFormulario(panelFormulario, 4, "Modelo:", txtModelo, textoSecundario, 0.0);
-		agregarFilaFormulario(panelFormulario, 5, "Estado:", txtEstado, textoSecundario, 1.0);
+		agregarFilaFormulario(panelFormulario, 5, "Estado:", txtEstado, textoSecundario, 0.0);
+		agregarFilaFormulario(panelFormulario, 6, "ID Vuelo (opc.):", txtIdVuelo, textoSecundario, 1.0);
 
 		JPanel panelBotonesForm = new JPanel(new GridLayout(1, 1, 0, 0));
 		panelBotonesForm.setBackground(fondoTarjeta);
@@ -115,14 +125,10 @@ public class PanelAviones extends JPanel {
 		btnGuardar.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				String matricula = txtMatricula.getText().trim();
-				String aerolinea = txtAerolinea.getText().trim();
-				String tipoAvion = txtTipoAvion.getText().trim();
-				String capacidad = txtCapacidad.getText().trim();
-				String modelo = txtModelo.getText().trim();
-				String estado = txtEstado.getText().trim();
-
-				// Aquí puedes validar o usar estos datos
+				DatosAvionValidados datos = validarFormularioAvion();
+				if (datos != null) {
+					guardarAvionEnBaseDatos(datos);
+				}
 			}
 		});
 		estilizarBoton(btnGuardar, acentoAzul, textoPrincipal);
@@ -131,7 +137,7 @@ public class PanelAviones extends JPanel {
 
 		GridBagConstraints gbcBotonesForm = new GridBagConstraints();
 		gbcBotonesForm.gridx = 0;
-		gbcBotonesForm.gridy = 6;
+		gbcBotonesForm.gridy = 7;
 		gbcBotonesForm.gridwidth = 2;
 		gbcBotonesForm.weightx = 1.0;
 		gbcBotonesForm.weighty = 0.0;
@@ -164,18 +170,36 @@ public class PanelAviones extends JPanel {
 				BorderFactory.createEmptyBorder(10, 12, 12, 12)
 		));
 
-		String[] columnas = { "ID", "Matrícula", "Aerolínea", "Tipo de Avión", "Capacidad", "Modelo", "Estado" };
-		DefaultTableModel modeloTabla = new DefaultTableModel(new Object[][] {}, columnas);
+		String[] columnas = {
+				"ID", "Matrícula", "Aerolínea", "Tipo de Avión", "Capacidad", "Modelo", "Estado", "ID Vuelo"
+		};
+		DefaultTableModel modeloTabla = new DefaultTableModel(new Object[][] {}, columnas) {
+			private static final long serialVersionUID = 1L;
+
+			@Override
+			public boolean isCellEditable(int row, int column) {
+				return false;
+			}
+		};
 		tablaAviones = new JTable(modeloTabla);
 		tablaAviones.setFillsViewportHeight(true);
+		tablaAviones.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+		tablaAviones.setDragEnabled(false);
 		tablaAviones.setBackground(fondoTarjeta);
 		tablaAviones.setForeground(textoPrincipal);
 		tablaAviones.setGridColor(colorBorde);
 		tablaAviones.setRowHeight(26);
 		tablaAviones.setFont(new Font("SansSerif", Font.PLAIN, 12));
+		tablaAviones.getTableHeader().setReorderingAllowed(false);
+		tablaAviones.getTableHeader().setResizingAllowed(false);
 		tablaAviones.getTableHeader().setBackground(fondoPrincipal);
 		tablaAviones.getTableHeader().setForeground(textoPrincipal);
 		tablaAviones.getTableHeader().setFont(new Font("SansSerif", Font.BOLD, 12));
+
+		int[] anchos = { 50, 110, 140, 130, 95, 120, 110, 85 };
+		for (int i = 0; i < anchos.length && i < tablaAviones.getColumnModel().getColumnCount(); i++) {
+			tablaAviones.getColumnModel().getColumn(i).setPreferredWidth(anchos[i]);
+		}
 
 		JScrollPane scrollPane = new JScrollPane(tablaAviones);
 		scrollPane.getViewport().setBackground(fondoTarjeta);
@@ -204,6 +228,12 @@ public class PanelAviones extends JPanel {
 		JButton btnEditar = new JButton("Editar");
 		estilizarBoton(btnEditar, botonNeutro, textoPrincipal);
 		btnEditar.setPreferredSize(new Dimension(80, 30));
+		btnEditar.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				manejarEditarAvion();
+			}
+		});
 
 		JLabel lblIdEliminar = new JLabel("ID:");
 		lblIdEliminar.setForeground(textoSecundario);
@@ -216,6 +246,12 @@ public class PanelAviones extends JPanel {
 		JButton btnEliminar = new JButton("Eliminar");
 		estilizarBoton(btnEliminar, botonPeligro, textoPrincipal);
 		btnEliminar.setPreferredSize(new Dimension(88, 30));
+		btnEliminar.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				manejarEliminarAvion();
+			}
+		});
 
 		panelBotonesTabla.add(lblIdEditar);
 		panelBotonesTabla.add(txtIdEditar);
@@ -240,6 +276,524 @@ public class PanelAviones extends JPanel {
 		gbcRight.fill = GridBagConstraints.BOTH;
 		gbcRight.insets = new Insets(4, 10, 20, 20);
 		add(panelTabla, gbcRight);
+
+		cargarAvionesEnTabla();
+	}
+
+	private static class DatosAvionValidados {
+		final String matriculaAvion;
+		final String aerolineaAvion;
+		final String tipoAvion;
+		final int capacidadAvion;
+		final String modeloAvion;
+		final String estadoAvion;
+		final Integer idVuelo;
+
+		DatosAvionValidados(String matriculaAvion, String aerolineaAvion, String tipoAvion,
+				int capacidadAvion, String modeloAvion, String estadoAvion, Integer idVuelo) {
+			this.matriculaAvion = matriculaAvion;
+			this.aerolineaAvion = aerolineaAvion;
+			this.tipoAvion = tipoAvion;
+			this.capacidadAvion = capacidadAvion;
+			this.modeloAvion = modeloAvion;
+			this.estadoAvion = estadoAvion;
+			this.idVuelo = idVuelo;
+		}
+	}
+
+	private DatosAvionValidados validarFormularioAvion() {
+		String matricula = txtMatricula.getText().trim();
+		String aerolinea = txtAerolinea.getText().trim();
+		String tipoAvion = txtTipoAvion.getText().trim();
+		String capacidadTexto = txtCapacidad.getText().trim();
+		String modelo = txtModelo.getText().trim();
+		String estado = txtEstado.getText().trim();
+		String idVueloTexto = txtIdVuelo.getText().trim();
+
+		if (matricula.isEmpty() || aerolinea.isEmpty() || tipoAvion.isEmpty()
+				|| capacidadTexto.isEmpty() || modelo.isEmpty() || estado.isEmpty()) {
+			JOptionPane.showMessageDialog(
+					PanelAviones.this,
+					"Por favor completa todos los campos obligatorios.",
+					"Campos incompletos",
+					JOptionPane.WARNING_MESSAGE
+			);
+			return null;
+		}
+
+		if (matricula.length() > 30) {
+			JOptionPane.showMessageDialog(
+					PanelAviones.this,
+					"La matrícula debe tener máximo 30 caracteres.",
+					"Matrícula inválida",
+					JOptionPane.WARNING_MESSAGE
+			);
+			txtMatricula.requestFocusInWindow();
+			return null;
+		}
+
+		if (aerolinea.length() > 100) {
+			JOptionPane.showMessageDialog(
+					PanelAviones.this,
+					"La aerolínea debe tener máximo 100 caracteres.",
+					"Aerolínea inválida",
+					JOptionPane.WARNING_MESSAGE
+			);
+			txtAerolinea.requestFocusInWindow();
+			return null;
+		}
+
+		if (tipoAvion.length() > 60) {
+			JOptionPane.showMessageDialog(
+					PanelAviones.this,
+					"El tipo de avión debe tener máximo 60 caracteres.",
+					"Tipo de avión inválido",
+					JOptionPane.WARNING_MESSAGE
+			);
+			txtTipoAvion.requestFocusInWindow();
+			return null;
+		}
+
+		if (modelo.length() > 60) {
+			JOptionPane.showMessageDialog(
+					PanelAviones.this,
+					"El modelo debe tener máximo 60 caracteres.",
+					"Modelo inválido",
+					JOptionPane.WARNING_MESSAGE
+			);
+			txtModelo.requestFocusInWindow();
+			return null;
+		}
+
+		int capacidad;
+		try {
+			capacidad = Integer.parseInt(capacidadTexto);
+		} catch (NumberFormatException ex) {
+			JOptionPane.showMessageDialog(
+					PanelAviones.this,
+					"La capacidad debe ser un número entero válido.",
+					"Capacidad inválida",
+					JOptionPane.WARNING_MESSAGE
+			);
+			txtCapacidad.requestFocusInWindow();
+			return null;
+		}
+
+		if (capacidad <= 0) {
+			JOptionPane.showMessageDialog(
+					PanelAviones.this,
+					"La capacidad debe ser mayor que 0.",
+					"Capacidad inválida",
+					JOptionPane.WARNING_MESSAGE
+			);
+			txtCapacidad.requestFocusInWindow();
+			return null;
+		}
+
+		String estadoNormalizado;
+		if (estado.equalsIgnoreCase("activo")) {
+			estadoNormalizado = "activo";
+		} else if (estado.equalsIgnoreCase("inactivo")) {
+			estadoNormalizado = "inactivo";
+		} else if (estado.equalsIgnoreCase("mantenimiento")) {
+			estadoNormalizado = "mantenimiento";
+		} else {
+			JOptionPane.showMessageDialog(
+					PanelAviones.this,
+					"Los únicos estados válidos son: 'activo', 'inactivo' o 'mantenimiento'.",
+					"Estado inválido",
+					JOptionPane.WARNING_MESSAGE
+			);
+			txtEstado.requestFocusInWindow();
+			return null;
+		}
+
+		Integer idVuelo = null;
+		if (!idVueloTexto.isEmpty()) {
+			try {
+				int parsedId = Integer.parseInt(idVueloTexto);
+				if (parsedId <= 0) {
+					JOptionPane.showMessageDialog(
+							PanelAviones.this,
+							"El ID de vuelo debe ser mayor que 0.",
+							"ID de vuelo inválido",
+							JOptionPane.WARNING_MESSAGE
+					);
+					txtIdVuelo.requestFocusInWindow();
+					return null;
+				}
+				idVuelo = parsedId;
+			} catch (NumberFormatException ex) {
+				JOptionPane.showMessageDialog(
+						PanelAviones.this,
+						"El ID de vuelo debe ser un número entero válido.",
+						"ID de vuelo inválido",
+						JOptionPane.WARNING_MESSAGE
+				);
+				txtIdVuelo.requestFocusInWindow();
+				return null;
+			}
+		}
+
+		return new DatosAvionValidados(
+				matricula,
+				aerolinea,
+				tipoAvion,
+				capacidad,
+				modelo,
+				estadoNormalizado,
+				idVuelo
+		);
+	}
+
+	private Integer parsearIdPositivo(String textoId, JTextField campo, String accion) {
+		String limpio = textoId.trim();
+		if (limpio.isEmpty()) {
+			JOptionPane.showMessageDialog(
+					this,
+					"Ingresa un ID para " + accion + ".",
+					"ID requerido",
+					JOptionPane.WARNING_MESSAGE
+			);
+			campo.requestFocusInWindow();
+			return null;
+		}
+		try {
+			int id = Integer.parseInt(limpio);
+			if (id <= 0) {
+				JOptionPane.showMessageDialog(
+						this,
+						"El ID debe ser un número entero mayor que 0.",
+						"ID inválido",
+						JOptionPane.WARNING_MESSAGE
+				);
+				campo.requestFocusInWindow();
+				return null;
+			}
+			return id;
+		} catch (NumberFormatException ex) {
+			JOptionPane.showMessageDialog(
+					this,
+					"El ID debe ser un número entero válido.",
+					"ID inválido",
+					JOptionPane.WARNING_MESSAGE
+			);
+			campo.requestFocusInWindow();
+			return null;
+		}
+	}
+
+	private boolean formularioEstaVacio() {
+		return txtMatricula.getText().trim().isEmpty()
+				&& txtAerolinea.getText().trim().isEmpty()
+				&& txtTipoAvion.getText().trim().isEmpty()
+				&& txtCapacidad.getText().trim().isEmpty()
+				&& txtModelo.getText().trim().isEmpty()
+				&& txtEstado.getText().trim().isEmpty()
+				&& txtIdVuelo.getText().trim().isEmpty();
+	}
+
+	private void limpiarFormulario() {
+		txtMatricula.setText("");
+		txtAerolinea.setText("");
+		txtTipoAvion.setText("");
+		txtCapacidad.setText("");
+		txtModelo.setText("");
+		txtEstado.setText("");
+		txtIdVuelo.setText("");
+	}
+
+	private void guardarAvionEnBaseDatos(DatosAvionValidados datos) {
+		Connection conexion = null;
+		try {
+			conexion = ConexionSQL.getConnection();
+			conexion.setAutoCommit(false);
+
+			String sqlInsert = "INSERT INTO dbo.aviones (matricula_avion, aerolinea_avion, tipo_avion, "
+					+ "capacidad_avion, modelo_avion, estado_avion, id_vuelo) VALUES (?,?,?,?,?,?,?)";
+			PreparedStatement ps = conexion.prepareStatement(sqlInsert, Statement.RETURN_GENERATED_KEYS);
+			ps.setString(1, datos.matriculaAvion);
+			ps.setString(2, datos.aerolineaAvion);
+			ps.setString(3, datos.tipoAvion);
+			ps.setInt(4, datos.capacidadAvion);
+			ps.setString(5, datos.modeloAvion);
+			ps.setString(6, datos.estadoAvion);
+			if (datos.idVuelo != null) {
+				ps.setInt(7, datos.idVuelo);
+			} else {
+				ps.setNull(7, Types.INTEGER);
+			}
+
+			ps.executeUpdate();
+
+			int idGenerado = -1;
+			try (ResultSet rs = ps.getGeneratedKeys()) {
+				if (rs.next()) {
+					idGenerado = rs.getInt(1);
+				}
+			}
+
+			conexion.commit();
+
+			DefaultTableModel modelo = (DefaultTableModel) tablaAviones.getModel();
+			modelo.addRow(new Object[] {
+					idGenerado > 0 ? idGenerado : null,
+					datos.matriculaAvion,
+					datos.aerolineaAvion,
+					datos.tipoAvion,
+					datos.capacidadAvion,
+					datos.modeloAvion,
+					datos.estadoAvion,
+					datos.idVuelo
+			});
+
+			limpiarFormulario();
+			JOptionPane.showMessageDialog(this, "Avión guardado correctamente (ID: " + idGenerado + ").");
+		} catch (SQLException e) {
+			if (conexion != null) {
+				try {
+					conexion.rollback();
+				} catch (SQLException exRollback) {
+				}
+			}
+			JOptionPane.showMessageDialog(this, "Error de conexión o SQL al guardar: " + e.getMessage());
+		} finally {
+			if (conexion != null) {
+				try {
+					conexion.setAutoCommit(true);
+					conexion.close();
+				} catch (SQLException exClose) {
+				}
+			}
+		}
+	}
+
+	private void manejarEditarAvion() {
+		Integer idAvion = parsearIdPositivo(txtIdEditar.getText(), txtIdEditar, "editar");
+		if (idAvion == null) {
+			return;
+		}
+
+		if (formularioEstaVacio()) {
+			cargarAvionEnFormulario(idAvion);
+			return;
+		}
+
+		DatosAvionValidados datos = validarFormularioAvion();
+		if (datos == null) {
+			return;
+		}
+
+		Connection conexion = null;
+		try {
+			conexion = ConexionSQL.getConnection();
+			conexion.setAutoCommit(false);
+
+			String sqlUpdate = "UPDATE dbo.aviones SET matricula_avion = ?, aerolinea_avion = ?, "
+					+ "tipo_avion = ?, capacidad_avion = ?, modelo_avion = ?, estado_avion = ?, "
+					+ "id_vuelo = ? WHERE id_avion = ?";
+			PreparedStatement ps = conexion.prepareStatement(sqlUpdate);
+			ps.setString(1, datos.matriculaAvion);
+			ps.setString(2, datos.aerolineaAvion);
+			ps.setString(3, datos.tipoAvion);
+			ps.setInt(4, datos.capacidadAvion);
+			ps.setString(5, datos.modeloAvion);
+			ps.setString(6, datos.estadoAvion);
+			if (datos.idVuelo != null) {
+				ps.setInt(7, datos.idVuelo);
+			} else {
+				ps.setNull(7, Types.INTEGER);
+			}
+			ps.setInt(8, idAvion);
+
+			int filasAfectadas = ps.executeUpdate();
+			if (filasAfectadas == 0) {
+				conexion.rollback();
+				JOptionPane.showMessageDialog(
+						this,
+						"No se encontró ningún avión con el ID " + idAvion + ".",
+						"Registro no encontrado",
+						JOptionPane.WARNING_MESSAGE
+				);
+				return;
+			}
+
+			conexion.commit();
+
+			DefaultTableModel modelo = (DefaultTableModel) tablaAviones.getModel();
+			for (int fila = 0; fila < modelo.getRowCount(); fila++) {
+				Object valorId = modelo.getValueAt(fila, 0);
+				if (valorId != null && Integer.parseInt(valorId.toString()) == idAvion) {
+					modelo.setValueAt(datos.matriculaAvion, fila, 1);
+					modelo.setValueAt(datos.aerolineaAvion, fila, 2);
+					modelo.setValueAt(datos.tipoAvion, fila, 3);
+					modelo.setValueAt(datos.capacidadAvion, fila, 4);
+					modelo.setValueAt(datos.modeloAvion, fila, 5);
+					modelo.setValueAt(datos.estadoAvion, fila, 6);
+					modelo.setValueAt(datos.idVuelo, fila, 7);
+					break;
+				}
+			}
+
+			limpiarFormulario();
+			JOptionPane.showMessageDialog(this, "Avión actualizado correctamente (ID: " + idAvion + ").");
+		} catch (SQLException e) {
+			if (conexion != null) {
+				try {
+					conexion.rollback();
+				} catch (SQLException exRollback) {
+				}
+			}
+			JOptionPane.showMessageDialog(this, "Error de conexión o SQL al editar: " + e.getMessage());
+		} finally {
+			if (conexion != null) {
+				try {
+					conexion.setAutoCommit(true);
+					conexion.close();
+				} catch (SQLException exClose) {
+				}
+			}
+		}
+	}
+
+	private void cargarAvionEnFormulario(int idAvion) {
+		String sqlSelect = "SELECT matricula_avion, aerolinea_avion, tipo_avion, capacidad_avion, "
+				+ "modelo_avion, estado_avion, id_vuelo FROM dbo.aviones WHERE id_avion = ?";
+		try (Connection conexion = ConexionSQL.getConnection();
+				PreparedStatement ps = conexion.prepareStatement(sqlSelect)) {
+			ps.setInt(1, idAvion);
+			try (ResultSet rs = ps.executeQuery()) {
+				if (rs.next()) {
+					txtMatricula.setText(rs.getString("matricula_avion"));
+					txtAerolinea.setText(rs.getString("aerolinea_avion"));
+					txtTipoAvion.setText(rs.getString("tipo_avion"));
+					txtCapacidad.setText(String.valueOf(rs.getInt("capacidad_avion")));
+					txtModelo.setText(rs.getString("modelo_avion"));
+					txtEstado.setText(rs.getString("estado_avion"));
+
+					int vueloId = rs.getInt("id_vuelo");
+					txtIdVuelo.setText(rs.wasNull() ? "" : String.valueOf(vueloId));
+
+					JOptionPane.showMessageDialog(
+							this,
+							"Datos del avión #" + idAvion
+									+ " cargados en el formulario. Modifícalos y pulsa Editar de nuevo."
+					);
+				} else {
+					JOptionPane.showMessageDialog(
+							this,
+							"No se encontró ningún avión con el ID " + idAvion + ".",
+							"Registro no encontrado",
+							JOptionPane.WARNING_MESSAGE
+					);
+				}
+			}
+		} catch (SQLException e) {
+			JOptionPane.showMessageDialog(this, "Error al consultar el avión: " + e.getMessage());
+		}
+	}
+
+	private void manejarEliminarAvion() {
+		Integer idAvion = parsearIdPositivo(txtIdEliminar.getText(), txtIdEliminar, "eliminar");
+		if (idAvion == null) {
+			return;
+		}
+
+		int confirmacion = JOptionPane.showConfirmDialog(
+				this,
+				"¿Estás seguro de que deseas eliminar el avión con ID " + idAvion + "?",
+				"Confirmar eliminación",
+				JOptionPane.YES_NO_OPTION,
+				JOptionPane.WARNING_MESSAGE
+		);
+		if (confirmacion != JOptionPane.YES_OPTION) {
+			return;
+		}
+
+		Connection conexion = null;
+		try {
+			conexion = ConexionSQL.getConnection();
+			conexion.setAutoCommit(false);
+
+			String sqlDelete = "DELETE FROM dbo.aviones WHERE id_avion = ?";
+			int filasAfectadas;
+			try (PreparedStatement ps = conexion.prepareStatement(sqlDelete)) {
+				ps.setInt(1, idAvion);
+				filasAfectadas = ps.executeUpdate();
+			}
+
+			if (filasAfectadas == 0) {
+				conexion.rollback();
+				JOptionPane.showMessageDialog(
+						this,
+						"No se encontró ningún avión con el ID " + idAvion + ".",
+						"Registro no encontrado",
+						JOptionPane.WARNING_MESSAGE
+				);
+				return;
+			}
+
+			conexion.commit();
+
+			DefaultTableModel modelo = (DefaultTableModel) tablaAviones.getModel();
+			for (int fila = 0; fila < modelo.getRowCount(); fila++) {
+				Object valorId = modelo.getValueAt(fila, 0);
+				if (valorId != null && Integer.parseInt(valorId.toString()) == idAvion) {
+					modelo.removeRow(fila);
+					break;
+				}
+			}
+
+			txtIdEliminar.setText("");
+			if (txtIdEditar.getText().trim().equals(String.valueOf(idAvion))) {
+				txtIdEditar.setText("");
+			}
+
+			JOptionPane.showMessageDialog(this, "Avión eliminado correctamente (ID: " + idAvion + ").");
+		} catch (SQLException e) {
+			if (conexion != null) {
+				try {
+					conexion.rollback();
+				} catch (SQLException exRollback) {
+				}
+			}
+			JOptionPane.showMessageDialog(this, "Error de conexión o SQL al eliminar: " + e.getMessage());
+		} finally {
+			if (conexion != null) {
+				try {
+					conexion.setAutoCommit(true);
+					conexion.close();
+				} catch (SQLException exClose) {
+				}
+			}
+		}
+	}
+
+	private void cargarAvionesEnTabla() {
+		String sql = "SELECT id_avion, matricula_avion, aerolinea_avion, tipo_avion, capacidad_avion, "
+				+ "modelo_avion, estado_avion, id_vuelo FROM dbo.aviones ORDER BY id_avion DESC";
+		try (Connection conexion = ConexionSQL.getConnection();
+				PreparedStatement ps = conexion.prepareStatement(sql);
+				ResultSet rs = ps.executeQuery()) {
+			DefaultTableModel modelo = (DefaultTableModel) tablaAviones.getModel();
+			modelo.setRowCount(0);
+			while (rs.next()) {
+				int vueloId = rs.getInt("id_vuelo");
+				Integer vueloObj = rs.wasNull() ? null : vueloId;
+				modelo.addRow(new Object[] {
+						rs.getInt("id_avion"),
+						rs.getString("matricula_avion"),
+						rs.getString("aerolinea_avion"),
+						rs.getString("tipo_avion"),
+						rs.getInt("capacidad_avion"),
+						rs.getString("modelo_avion"),
+						rs.getString("estado_avion"),
+						vueloObj
+				});
+			}
+		} catch (SQLException e) {
+			JOptionPane.showMessageDialog(this, "Error al cargar los aviones: " + e.getMessage());
+		}
 	}
 
 	private void agregarFilaFormulario(JPanel panel, int fila, String etiqueta,
